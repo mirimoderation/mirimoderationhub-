@@ -1,0 +1,3418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiriRBLX Moderation | Staff Handbook</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{height:76px;position:fixed;top:0;left:0;right:0;z-index:10;background:#101010;border-bottom:1px solid #303030;display:flex;align-items:center;padding:0 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:46px;height:46px;object-fit:contain;display:block;flex-shrink:0}
+.brand h3{font-size:12px;letter-spacing:2px;color:#f5f5f5}
+.brand small{display:block;color:#888;font-size:9px;letter-spacing:2px;margin-top:5px}
+#toggle{margin-left:auto;background:none;border:0;color:white;font-size:27px;padding:10px;cursor:pointer;line-height:1}
+main{max-width:1100px;margin:auto;padding:115px 24px 55px}
+.menu{position:fixed;top:76px;right:0;bottom:0;width:min(390px,88vw);background:#111;z-index:20;border-left:1px solid #333;padding:24px;overflow-y:auto;transform:translateX(100%);transition:.25s}
+.menu.open{transform:translateX(0)}
+.overlay{position:fixed;inset:76px 0 0;background:#000a;z-index:15;display:none}
+.overlay.open{display:block}
+.group{margin-bottom:25px}
+.group-title{font-size:10px;letter-spacing:2px;color:#777;margin:0 0 10px 8px}
+.item{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#bbb;padding:13px 12px;margin:3px 0;border-radius:5px;cursor:pointer;font-size:13px}
+.item:hover,.item.active{background:#252525;border-color:#383838;color:white}
+.page{display:none}
+.page.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.hero{padding:30px;background:linear-gradient(135deg,#1b1b1b,#0d0d0d);border:1px solid #353535;border-radius:9px;margin-bottom:25px;position:relative;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#999;margin-bottom:16px}
+h1{font-size:clamp(29px,5vw,42px);margin-bottom:12px}
+.subtitle{font-size:14px;color:#999;line-height:1.8;max-width:700px}
+.section-title{font-size:19px;margin:30px 0 14px}
+.card{background:#121212;border:1px solid #303030;border-radius:8px;padding:21px;margin:12px 0}
+.card h3{font-size:15px;margin-bottom:12px}
+p{font-size:13px;color:#bbb;line-height:1.85;margin-bottom:10px}
+p:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tag{font-size:9px;letter-spacing:2px;color:#888;margin-bottom:12px}
+ul,ol{padding-left:20px;color:#bbb;font-size:13px;line-height:2}
+.rank{list-style:none;padding:0;counter-reset:rank}
+.rank li{counter-increment:rank;background:#171717;border:1px solid #303030;padding:13px 15px;margin:7px 0;border-radius:5px}
+.rank li:before{content:counter(rank,"0") "  ";color:#888;margin-right:10px}
+.divider{height:1px;background:#303030;margin:25px 0}
+footer{border-top:1px solid #303030;margin-top:50px;padding-top:20px;color:#777;font-size:11px;line-height:1.8}
+@media(max-width:600px){main{padding:105px 16px 40px}.grid{grid-template-columns:1fr}.hero{padding:23px}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <img src="miri-moderators.png" alt="Miri Moderators">
+  <div>
+   <h3>MiriRBLX Moderation</h3>
+   <small>OFFICIAL STAFF HANDBOOK</small>
+  </div>
+ </div>
+ <button id="toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<nav class="menu" id="menu">
+ <div class="eyebrow">MAIN MENU</div>
+
+
+ <div class="group">
+  <div class="group-title">MAIN PAGE</div>
+  <button class="item active" data-page="main">Introduction & General</button>
+ </div>
+
+ <div class="group">
+  <div class="group-title">GAME MODERATION</div>
+  <button class="item" data-page="game-overview">Overview</button>
+  <button class="item" data-page="game-commands">Commands</button>
+  <button class="item" data-page="game-rules">Rules</button>
+  <button class="item" data-page="game-procedures">Procedures</button>
+  <button class="item" data-page="game-actions">Moderation Actions</button>
+  <button class="item" data-page="game-warnings">Warning System</button>
+  <button class="item" data-page="game-bans">Ban Guidelines</button>
+  <button class="item" data-page="game-reports">Player Reports</button>
+  <button class="item" data-page="game-evidence">Evidence & Records</button>
+  <button class="item" data-page="game-responsibilities">Staff Responsibilities</button>
+  <button class="item" data-page="game-escalation">Escalation Procedures</button>
+ </div>
+
+ <div class="group">
+  <div class="group-title">DISCORD MODERATION</div>
+  <button class="item" data-page="discord-department" data-discord-tab="commands">Commands</button>
+  <button class="item" data-page="discord-department" data-discord-tab="rules">Rules</button>
+  <button class="item" data-page="discord-department" data-discord-tab="procedures">Procedures</button>
+  <button class="item" data-page="discord-department" data-discord-tab="punishment">Warning &amp; Punishment</button>
+  <button class="item" data-page="discord-department" data-discord-tab="security">Security &amp; Reports</button>
+ </div>
+</nav>
+
+<main>
+
+<!-- MAIN PAGE: ALL GENERAL INFORMATION TOGETHER -->
+
+<section class="page active" id="main">
+ <div class="hero">
+  <div class="eyebrow">MIRIRBLX MODERATION / OFFICIAL HANDBOOK</div>
+  <h1>Staff Handbook</h1>
+  <p class="subtitle">Official guidelines, department information, staff hierarchy and moderation standards for MiriRBLX Moderation.</p>
+ </div>
+
+ <div class="eyebrow">01 / INTRODUCTION</div>
+ <h2 class="section-title">Introduction</h2>
+ <p>Welcome to MiriRBLX Moderation. This handbook establishes the standards, responsibilities and procedures expected of all moderation personnel.</p>
+ <p>Every staff member is responsible for understanding their assigned duties, respecting the Chain of Command and carrying out moderation actions professionally.</p>
+
+ <div class="divider"></div>
+ <div class="eyebrow">02 / ORGANISATION</div>
+ <h2 class="section-title">Information</h2>
+ <p>MiriRBLX Moderation consists of two departments. Each department has its own responsibilities, procedures and moderation scope.</p>
+
+ <div class="grid">
+  <div class="card">
+   <div class="tag">DEPARTMENT 01</div>
+   <h3>Game Moderation</h3>
+   <p>Responsible for enforcing in-game rules, reviewing player behaviour, handling reports and carrying out moderation actions within the game.</p>
+  </div>
+  <div class="card">
+   <div class="tag">DEPARTMENT 02</div>
+   <h3>Discord Moderation</h3>
+   <p>Responsible for enforcing Discord rules, reviewing reports, maintaining server safety and handling moderation activities within Discord.</p>
+  </div>
+ </div>
+
+ <div class="divider"></div>
+ <div class="eyebrow">03 / HIERARCHY</div>
+ <h2 class="section-title">Chain of Command</h2>
+ <p>All staff members must respect the official hierarchy and follow the appropriate reporting structure.</p>
+
+ <div class="card">
+  <ol class="rank">
+   <li>Owner</li>
+   <li>Head Admin</li>
+   <li>Admin</li>
+   <li>Management</li>
+   <li>Head Mod</li>
+   <li>Board of Moderation (BOM)</li>
+   <li>Senior Mod</li>
+   <li>Mod</li>
+   <li>Provisional Mod</li>
+  </ol>
+ </div>
+
+ <div class="divider"></div>
+ <div class="eyebrow">04 / STAFF NOTICE</div>
+ <h2 class="section-title">Warning</h2>
+
+ <div class="card">
+  <h3>Moderation Standards</h3>
+  <p>Warnings must only be issued when a clear violation has been established. Staff must review the situation and available evidence before taking action.</p>
+ </div>
+ <div class="card">
+  <h3>Staff Conduct</h3>
+  <ul>
+  <li>Do not leak this document link. </li>
+   <li>Do not abuse moderation commands or permissions.</li>
+   <li>Do not issue warnings without a valid reason.</li>
+   <li>Do not misuse your position for personal reasons.</li>
+   <li>Respect the Chain of Command.</li>
+   <li>Consult higher-ranking staff when uncertain.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- GAME MODERATION -->
+
+
+<section class="page" id="game-overview">
+
+ <div class="hero">
+  <div class="eyebrow">GAME MODERATION / DEPARTMENT OVERVIEW</div>
+  <h1>Hello, Game Moderation.</h1>
+  <p class="subtitle">
+   Welcome to the Game Moderation Department. Your responsibility
+   is to uphold game regulations, maintain order and ensure that
+   every moderation decision is handled professionally.
+  </p>
+ </div>
+
+ <div class="eyebrow">01 / DEPARTMENT RESPONSIBILITIES</div>
+ <h2 class="section-title">Department Responsibilities</h2>
+
+ <div class="card">
+  <ul>
+   <li>Monitor in-game player conduct.</li>
+   <li>Enforce game rules.</li>
+   <li>Review player reports.</li>
+   <li>Apply appropriate moderation actions.</li>
+   <li>Maintain moderation records.</li>
+   <li>Escalate cases when necessary.</li>
+   <li>Identify repeated violations and review player history.</li>
+   <li>Respond to rule violations in a timely and appropriate manner.</li>
+   <li>Ensure moderation decisions are consistent and justified.</li>
+   <li>Protect the integrity and overall environment of the game.</li>
+   <li>Remain attentive to suspicious player behaviour.</li>
+   <li>Report serious incidents to higher-ranking personnel.</li>
+   <li>Maintain confidentiality when handling staff-related matters.</li>
+   <li>Cooperate with other moderators during investigations.</li>
+   <li>Ensure that all actions remain within assigned authority.</li>
+  </ul>
+ </div>
+
+ <div class="divider"></div>
+ <div class="eyebrow">02 / PROFESSIONAL STANDARDS</div>
+ <h2 class="section-title">Professional Conduct</h2>
+
+ <div class="card">
+  <h3>Professional Behaviour</h3>
+  <p>
+   All Game Moderators are expected to maintain a professional
+   attitude while performing their duties. Personal emotions,
+   friendships, disagreements or personal interests must never
+   influence moderation decisions.
+  </p>
+  <ul>
+   <li>Remain calm and professional in every situation.</li>
+   <li>Communicate respectfully with players and staff.</li>
+   <li>Never use moderation authority to threaten or intimidate players.</li>
+   <li>Do not engage in unnecessary arguments with players.</li>
+   <li>Remain impartial regardless of personal relationships.</li>
+   <li>Accept reasonable feedback and management instructions.</li>
+   <li>Represent the department responsibly at all times.</li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h3>Integrity & Accountability</h3>
+  <p>
+   Moderators are accountable for their decisions and actions.
+   Every enforcement decision must have a legitimate reason
+   and must comply with established department procedures.
+  </p>
+  <ul>
+   <li>Never fabricate evidence or moderation records.</li>
+   <li>Never abuse administrative permissions.</li>
+   <li>Never modify or remove records to avoid accountability.</li>
+   <li>Disclose mistakes to the appropriate higher-ranking staff.</li>
+   <li>Do not interfere with another moderator's case without justification.</li>
+   <li>Never issue punishment for personal retaliation.</li>
+  </ul>
+ </div>
+
+ <div class="divider"></div>
+ <div class="eyebrow">03 / MODERATION EXPECTATIONS</div>
+ <h2 class="section-title">Operational Standards</h2>
+
+ <div class="card">
+  <h3>Case Handling</h3>
+  <ul>
+   <li>Review the circumstances before taking action.</li>
+   <li>Verify the identity of the player involved.</li>
+   <li>Examine available evidence and relevant context.</li>
+   <li>Consider the player's previous moderation history.</li>
+   <li>Apply the appropriate action under department guidelines.</li>
+   <li>Record significant moderation decisions accurately.</li>
+   <li>Refer unclear or complex cases to higher-ranking staff.</li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h3>Communication & Cooperation</h3>
+  <ul>
+   <li>Maintain clear communication with fellow moderators.</li>
+   <li>Provide accurate information when reporting incidents.</li>
+   <li>Cooperate during moderation investigations.</li>
+   <li>Follow legitimate instructions from authorised superiors.</li>
+   <li>Avoid spreading unverified information about ongoing cases.</li>
+   <li>Maintain appropriate confidentiality.</li>
+  </ul>
+ </div>
+
+ <div class="divider"></div>
+ <div class="eyebrow">04 / AUTHORITY & RESPONSIBILITY</div>
+ <h2 class="section-title">Limits of Authority</h2>
+
+ <div class="card">
+  <h3>Use of Moderation Authority</h3>
+  <p>
+   Holding a moderation position does not grant unrestricted
+   authority. Every moderator must operate within their assigned
+   permissions, responsibilities and department policies.
+  </p>
+  <ul>
+   <li>Do not exceed your assigned authority.</li>
+   <li>Do not independently handle matters requiring higher approval.</li>
+   <li>Do not override another department's responsibilities without authorisation.</li>
+   <li>Consult higher-ranking personnel when unsure.</li>
+   <li>Escalate serious incidents through the Chain of Command.</li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h3>Accountability Notice</h3>
+  <p>
+   Failure to comply with departmental standards, misuse of
+   authority, negligence or misconduct may result in internal
+   review and appropriate disciplinary action.
+  </p>
+ </div>
+
+ <div class="divider"></div>
+ <div class="eyebrow">05 / DEPARTMENT PRINCIPLE</div>
+ <h2 class="section-title">Our Standard</h2>
+
+ <div class="hero">
+  <h2>Authority Requires Responsibility.</h2>
+  <p class="subtitle">
+   Every moderator is expected to demonstrate professionalism,
+   integrity, consistency and accountability. The department's
+   credibility depends on the conduct of its personnel.
+  </p>
+ </div>
+
+</section>
+
+  
+<style>
+#game-commands .command-step {
+  position: relative;
+  padding: 22px;
+  margin: 18px 0;
+  background: linear-gradient(145deg, #17191d, #101114);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+}
+#game-commands .step-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 16px;
+}
+#game-commands .step-number {
+  min-width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 800;
+}
+#game-commands .step-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #aeb4c0;
+  text-transform: uppercase;
+}
+#game-commands .step-title {
+  margin: 3px 0 0;
+  font-size: 19px;
+  color: #fff;
+}
+#game-commands .command-entry {
+  padding: 13px 15px;
+  margin: 10px 0;
+  background: #0b0c0f;
+  border: 1px solid rgba(255,255,255,.08);
+  border-left: 3px solid #aeb4c0;
+  border-radius: 8px;
+}
+#game-commands .command-entry code {
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+#game-commands .command-entry p {
+  margin: 6px 0 0;
+  color: #aeb4c0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#game-commands .command-entry.danger {
+  border-left-color: #bd5555;
+}
+#game-commands .command-entry.allowed {
+  border-left-color: #8baf91;
+}
+#game-commands .command-entry.restricted {
+  border-left-color: #c49b56;
+}
+#game-commands .step-note {
+  padding: 13px 15px;
+  margin-top: 15px;
+  background: rgba(255,255,255,.045);
+  border-radius: 8px;
+  color: #c4c8d0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#game-commands .step-list {
+  padding-left: 20px;
+  line-height: 1.9;
+  color: #d1d3d9;
+}
+#game-commands .step-list li {
+  padding-left: 4px;
+  margin-bottom: 5px;
+}
+#game-commands .duration-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+#game-commands .duration-item {
+  padding: 13px;
+  background: #0b0c0f;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 9px;
+}
+#game-commands .duration-item code {
+  display: block;
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+}
+#game-commands .duration-item span {
+  color: #aeb4c0;
+  font-size: 12px;
+}
+#game-commands .final-principle {
+  padding: 24px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 14px;
+  background: linear-gradient(145deg,#202329,#101114);
+}
+#game-commands .final-principle h3 {
+  color: white;
+  letter-spacing: 1.5px;
+}
+</style>
+
+<section class="page" id="game-commands">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION DEPARTMENT</span>
+    <h1>Adonis Admin Commands</h1>
+    <p>Official command usage policy, permissions and restrictions for Game Moderation personnel.</p>
+  </div>
+
+  <div class="command-step">
+    <div class="step-top">
+      <div class="step-number">01</div>
+      <div>
+        <div class="step-label">Getting Started</div>
+        <h2 class="step-title">Introduction</h2>
+      </div>
+    </div>
+    <p>Adonis Admin is an administrative system used to maintain order, enforce game regulations and manage player conduct.</p>
+    <p>All moderators must understand the purpose and consequences of every command before using it. Administrative privileges must never be used for personal entertainment or personal benefit.</p>
+  </div>
+
+  <div class="command-step">
+    <div class="step-top">
+      <div class="step-number">02</div>
+      <div>
+        <div class="step-label">Authorised Usage</div>
+        <h2 class="step-title">Permitted Commands</h2>
+      </div>
+    </div>
+    <p>Commands permitted for legitimate moderation duties, subject to assigned permissions and server configuration.</p>
+
+    <h3>Player Moderation</h3>
+    <div class="command-entry allowed">
+      <code>:warn</code>
+      <p>Issue a warning for a confirmed rule violation.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:kick</code>
+      <p>Remove a player from the server for a valid reason.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:tempban</code>
+      <p>Temporarily restrict a player from joining.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:permban</code>
+      <p>Permanently restrict a player from joining the game.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:ban</code>
+      <p>Ban a player according to moderation records and authority.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:unban</code>
+      <p>Reverse a ban with proper authorisation.</p>
+    </div>
+
+    <h3>Communication</h3>
+    <div class="command-entry allowed">
+      <code>:m</code>
+      <p>Display a message to players.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:h</code>
+      <p>Display an announcement.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:sm</code>
+      <p>Display a system message, if enabled.</p>
+    </div>
+
+    <h3>Moderation Support</h3>
+    <div class="command-entry allowed">
+      <code>:to</code>
+      <p>Teleport to a player for an authorised moderation check.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:tp</code>
+      <p>Teleport between players when operationally necessary.</p>
+    </div>
+    <div class="command-entry allowed">
+      <code>:refresh</code>
+      <p>Refresh a character to resolve an issue.</p>
+    </div>
+  </div>
+
+  <div class="command-step">
+    <div class="step-top">
+      <div class="step-number">03</div>
+      <div>
+        <div class="step-label">Practical Guide</div>
+        <h2 class="step-title">Temporary Ban Procedure</h2>
+      </div>
+    </div>
+
+    <p>Before issuing a temporary ban, moderators must follow these steps:</p>
+    <ol class="step-list">
+      <li>Identify the player involved.</li>
+      <li>Confirm the rule violation.</li>
+      <li>Review the player's moderation history.</li>
+      <li>Select an appropriate punishment duration.</li>
+      <li>Provide a clear and accurate reason.</li>
+      <li>Record the moderation action.</li>
+    </ol>
+
+    <h3>Example: One-Hour Temporary Ban</h3>
+    <div class="command-entry">
+      <code>:tempban PlayerName 1h Rule Violation</code>
+      <p>Illustrative command format. Replace PlayerName with the relevant username.</p>
+    </div>
+
+    <h3>Duration Reference</h3>
+    <div class="duration-grid">
+      <div class="duration-item"><code>1h</code><span>1 Hour</span></div>
+      <div class="duration-item"><code>2h</code><span>2 Hours</span></div>
+      <div class="duration-item"><code>1d</code><span>1 Day</span></div>
+      <div class="duration-item"><code>3d</code><span>3 Days</span></div>
+      <div class="duration-item"><code>7d</code><span>7 Days</span></div>
+    </div>
+
+    <div class="step-note">
+      <strong>Important:</strong> These are illustrative formats. Confirm the actual command syntax supported by the MiriRBLX Adonis configuration before use.
+    </div>
+  </div>
+
+  < class="command-step">
+    <div class="step-top">
+      <div class="step-number">04</div>
+      <div>
+        <div class="step-label">Limited Permissions</div>
+        <h2 class="step-title">Restricted Commands</h2>
+      </div>
+    </div>
+    <p>These commands must not be used during ordinary gameplay without specific operational approval.</p>
+
+    <div class="command-entry restricted">
+      <code>:fly</code>
+      <p>Not permitted during gameplay or official events unless authorised.</p>
+    </div>
+    <div class="command-entry restricted">
+      <code>:noclip</code>
+      <p>Must not be used to bypass normal game access.</p>
+    </div>
+    <div class="command-entry restricted">
+      <code>:btools</code>
+      <p>Must not be used to modify the map or objects without approval.</p>
+    </div>
+    <div class="command-entry restricted">
+      <code>:track</code>
+      <p>Must only be used for legitimate and authorised moderation purposes.</p>
+    </div>
+    <div class="command-entry restricted">
+      <code>:invisible</code>
+      <p>Must not be used for unauthorised observation.</p>
+    </div>
+    <div class="command-entry restricted">
+      <code>:god</code>
+      <p>Must not be used to gain an unfair gameplay advantage.</p>
+    </div>
+    <div class="command-entry restricted">
+      <code>:gear / :tools</code>
+      <p>Must not be used to distribute unauthorised items or tools.</p>
+    </div>
+    <div class="command-entry restricted">
+      <code>:bring</code>
+      <p>Must not be used to disrupt players or events.</p>
+    </div>
+  <div class="command-entry restricted">
+  <code>:jail</code>
+  <p>May only be used for authorised moderation purposes. Misuse to harass or unfairly restrict players is prohibited.</p>
+  </div>
+
+  <div class="command-step">
+    <div class="step-top">
+      <div class="step-number">05</div>
+      <div>
+        <div class="step-label">Prohibited Usage</div>
+        <h2 class="step-title">Strictly Prohibited Commands</h2>
+      </div>
+    </div>
+    <p>The following actions are prohibited for ordinary moderation duties. They must never be used for pranks, retaliation or personal purposes.</p>
+
+    <div class="command-entry danger">
+      <code>:nuke</code>
+      <p>Destructive interference with the game environment.</p>
+    </div>
+    <div class="command-entry danger">
+      <code>:fling</code>
+      <p>Unauthorised disruption of players.</p>
+    </div>
+    <div class="command-entry danger">
+      <code>:kill</code>
+      <p>Eliminating players without a legitimate reason.</p>
+    </div>
+    <div class="command-entry danger">
+      <code>:explode</code>
+      <p>Creating unnecessary disruption.</p>
+    </div>
+    <div class="command-entry danger">
+      <code>:crash</code>
+      <p>Attempting to disrupt a player's or server's operation.</p>
+    </div>
+    <div class="command-entry danger">
+      <code>:shutdown</code>
+      <p>Shutting down the server without approval.</p>
+    </div>
+    <div class="command-entry danger">
+      <code>:jail / :punish</code>
+      <p>Restricting or punishing players outside approved procedures.</p>
+    </div>
+
+    <div class="step-note">
+      Misuse of destructive or disruptive commands may result in immediate investigation and disciplinary action.
+    </div>
+  </div>
+
+  <div class="command-step">
+    <div class="step-top">
+      <div class="step-number">06</div>
+      <div>
+        <div class="step-label">Event Operations</div>
+        <h2 class="step-title">Command Usage During Events</h2>
+      </div>
+    </div>
+    <ol class="step-list">
+      <li>Maintain normal gameplay conditions throughout official events.</li>
+      <li>Do not use <code>:fly</code> unless event management authorises it.</li>
+      <li>Do not use <code>:btools</code> to modify event structures without permission.</li>
+      <li>Do not use tracking features without a legitimate moderation purpose.</li>
+      <li>Teleportation must only be used for authorised operational needs.</li>
+      <li>Never interfere with event participants or organisers.</li>
+      <li>Report technical issues to appropriate senior personnel.</li>
+    </ol>
+  </div>
+
+  <div class="command-step">
+    <div class="step-top">
+      <div class="step-number">07</div>
+      <div>
+        <div class="step-label">Staff Standards</div>
+        <h2 class="step-title">Professional Conduct</h2>
+      </div>
+    </div>
+    <ol class="step-list">
+      <li>Never use commands to intimidate, embarrass or harass players.</li>
+      <li>Never punish players because of personal disagreements.</li>
+      <li>Never use administrative privileges to benefit friends.</li>
+      <li>Never demonstrate administrative power unnecessarily.</li>
+      <li>Always provide a valid reason for moderation actions.</li>
+      <li>Never interfere with another moderator's duties without justification.</li>
+      <li>Report accidental command misuse immediately.</li>
+      <li>Maintain professionalism when communicating with players.</li>
+    </ol>
+  </div>
+
+  <div class="command-step">
+    <div class="step-top">
+      <div class="step-number">08</div>
+      <div>
+        <div class="step-label">Accountability</div>
+        <h2 class="step-title">Warning & Disciplinary Notice</h2>
+      </div>
+    </div>
+    <p>Failure to comply with this policy may result in an internal staff warning, temporary suspension of administrative privileges or removal from the Game Moderation Department.</p>
+    <p>Serious abuse, deliberate disruption, unauthorised punishment or misuse of destructive commands may be escalated directly to senior management.</p>
+  </div>
+
+  <div class="final-principle">
+    <span class="eyebrow">GAME MODERATION STANDARD</span>
+    <h3>Authority Requires Responsibility.</h3>
+    <p>Every command must have a purpose. Every action must have justification. Every moderator is accountable for their use of administrative privileges.</p>
+  </div>
+
+</section>
+
+
+<style>
+#game-rules .rule-step {
+  position: relative;
+  padding: 23px;
+  margin: 18px 0;
+  background: linear-gradient(145deg,#191b20,#101114);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+#game-rules .rule-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+#game-rules .rule-number {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.16);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+}
+#game-rules .rule-eyebrow {
+  color: #969ba5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+#game-rules .rule-heading h2 {
+  margin: 4px 0 0;
+  color: #fff;
+  font-size: 19px;
+}
+#game-rules .rule-step p {
+  color: #c2c5cc;
+  line-height: 1.8;
+  font-size: 14px;
+}
+#game-rules .rule-step h3 {
+  color: #fff;
+  font-size: 15px;
+  margin: 20px 0 10px;
+}
+#game-rules .rule-list {
+  padding-left: 20px;
+  color: #c7cad1;
+  line-height: 1.85;
+  font-size: 13px;
+}
+#game-rules .rule-list li {
+  padding-left: 5px;
+  margin-bottom: 6px;
+}
+#game-rules .rule-callout {
+  padding: 15px 17px;
+  margin-top: 17px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.09);
+  border-left: 3px solid #b8bec9;
+  border-radius: 9px;
+  color: #cbd0d8;
+  font-size: 13px;
+  line-height: 1.75;
+}
+#game-rules .rule-callout.danger {
+  border-left-color: #bd6666;
+}
+#game-rules .rule-callout.warning {
+  border-left-color: #c3a36a;
+}
+#game-rules .rule-stage {
+  padding: 16px;
+  margin: 12px 0;
+  background: #0d0e11;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 10px;
+}
+#game-rules .rule-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+#game-rules .rule-stage h3 {
+  margin: 0;
+  font-size: 15px;
+}
+#game-rules .rule-tag {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+  color: #d5d8df;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+#game-rules .rule-stage p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+#game-rules .rule-table-wrap {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+#game-rules .rule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #d1d4db;
+}
+#game-rules .rule-table th {
+  text-align: left;
+  padding: 12px;
+  background: #252830;
+  color: #fff;
+}
+#game-rules .rule-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+#game-rules .rule-final {
+  padding: 28px 22px;
+  margin-top: 20px;
+  text-align: center;
+  background: linear-gradient(145deg,#24272e,#111216);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 15px;
+}
+#game-rules .rule-final h2 {
+  color: #fff;
+  letter-spacing: 1.5px;
+  font-size: 20px;
+}
+#game-rules .rule-final p {
+  color: #bfc3cc;
+  line-height: 1.8;
+  font-size: 13px;
+}
+</style>
+
+<section class="page" id="game-rules">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION DEPARTMENT</span>
+    <h1>Game Moderation Rules</h1>
+    <p>
+      Official departmental regulations, professional standards
+      and enforcement guidelines governing all Game Moderation personnel.
+    </p>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">01</div>
+      <div>
+        <div class="rule-eyebrow">Department Standards</div>
+        <h2>General Moderation Principles</h2>
+      </div>
+    </div>
+
+    <p>
+      Game Moderation is responsible for maintaining a safe,
+      fair and orderly environment for everyone participating
+      in MiriRBLX.
+    </p>
+    <p>
+      Moderation is not simply about issuing warnings, kicks
+      or bans. It involves enforcing established regulations,
+      preventing misconduct and ensuring that players are
+      treated fairly.
+    </p>
+
+    <h3>Every moderator must:</h3>
+    <ul class="rule-list">
+      <li>Follow the official MiriRBLX Game Rules at all times.</li>
+      <li>Maintain professional behaviour while performing moderation duties.</li>
+      <li>Treat every player equally, regardless of friendship, rank or reputation.</li>
+      <li>Make decisions based on evidence and established regulations.</li>
+      <li>Understand the consequences of every moderation action.</li>
+      <li>Avoid unnecessary interference with normal gameplay.</li>
+      <li>Protect the integrity and reputation of the MiriRBLX community.</li>
+      <li>Follow instructions from authorised senior personnel.</li>
+      <li>Remain accountable for their decisions and use of administrative privileges.</li>
+    </ul>
+
+    <div class="rule-callout">
+      <strong>Department Principle</strong><br/>
+      Having administrative permissions does not give a moderator
+      unlimited authority. Every action must remain within
+      departmental regulations.
+    </div>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">02</div>
+      <div>
+        <div class="rule-eyebrow">Staff Behaviour</div>
+        <h2>Professional Conduct & Behaviour</h2>
+      </div>
+    </div>
+
+    <p>
+      Professional conduct is an essential requirement for every
+      member of the Game Moderation Department. Moderators represent
+      the department whenever they interact with players.
+    </p>
+
+    <h3>A. Respectful Communication</h3>
+    <ul class="rule-list">
+      <li>Communicate using appropriate and professional language.</li>
+      <li>Do not insult, provoke, threaten or humiliate players.</li>
+      <li>Avoid unnecessary arguments with players.</li>
+      <li>Explain moderation decisions clearly when appropriate.</li>
+      <li>Never use administrative privileges to intimidate others.</li>
+    </ul>
+
+    <h3>B. Neutrality & Fairness</h3>
+    <ul class="rule-list">
+      <li>Never target players because of personal disagreements.</li>
+      <li>Do not provide special treatment to friends or acquaintances.</li>
+      <li>Apply consistent standards when handling similar violations.</li>
+      <li>Do not allow personal emotions to influence punishment decisions.</li>
+    </ul>
+
+    <h3>C. On-Duty Behaviour</h3>
+    <ul class="rule-list">
+      <li>Remain attentive to player conduct.</li>
+      <li>Do not abuse administrative commands for entertainment.</li>
+      <li>Avoid disrupting events or normal gameplay.</li>
+      <li>Do not misuse staff status to gain advantages over regular players.</li>
+    </ul>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">03</div>
+      <div>
+        <div class="rule-eyebrow">Enforcement Procedure</div>
+        <h2>Warning System & Enforcement</h2>
+      </div>
+    </div>
+
+    <p>
+      The warning system gives players an opportunity to understand
+      their mistakes and correct their behaviour. Game Moderation
+      follows a maximum of two warnings before further disciplinary action.
+    </p>
+
+    <div class="rule-stage">
+      <div class="rule-stage-top">
+        <h3>First Warning — Official Warning</h3>
+        <span class="rule-tag">STAGE 01</span>
+      </div>
+      <ul class="rule-list">
+        <li>Issue one <code>:warn</code> to the player.</li>
+        <li>Identify the rule that was violated.</li>
+        <li>Explain what behaviour must stop.</li>
+        <li>Ensure the warning is justified by an actual violation.</li>
+      </ul>
+    </div>
+
+    <div class="rule-stage">
+      <div class="rule-stage-top">
+        <h3>Second Warning — Kick</h3>
+        <span class="rule-tag">STAGE 02</span>
+      </div>
+      <ul class="rule-list">
+        <li>If another violation occurs, proceed with the second warning.</li>
+        <li>Remove the player using the kick command.</li>
+        <li>Include a clear reason in the kick message.</li>
+        <li>Record the action where applicable.</li>
+      </ul>
+    </div>
+
+    <div class="rule-stage">
+      <div class="rule-stage-top">
+        <h3>Further Violation — Ban</h3>
+        <span class="rule-tag">STAGE 03</span>
+      </div>
+      <ul class="rule-list">
+        <li>Further violations may result in a ban.</li>
+        <li>Review the player's previous moderation records.</li>
+        <li>Determine the appropriate duration according to departmental guidelines.</li>
+        <li>Do not issue a third warning under the standard warning procedure.</li>
+      </ul>
+    </div>
+
+    <div class="rule-callout warning">
+      <strong>Warning Requirements</strong><br/>
+      Warnings must only be issued for clear and identifiable
+      violations. Do not issue warnings without a legitimate
+      reason or repeatedly punish a player for the same incident.
+      Serious violations may require escalation.
+    </div>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">04</div>
+      <div>
+        <div class="rule-eyebrow">Punishment Guidelines</div>
+        <h2>Ban Regulations & Duration</h2>
+      </div>
+    </div>
+
+    <p>
+      Bans are used when a player's conduct requires removal
+      from the game for a specified period or permanently.
+      Every ban must be justified, consistent and properly documented.
+    </p>
+
+    <h3>Standard Ban Guidelines</h3>
+    <div class="rule-table-wrap">
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>Moderation Record</th>
+            <th>General Guideline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>First recorded ban</td>
+            <td>3 days</td>
+          </tr>
+          <tr>
+            <td>Repeated violations</td>
+            <td>Follow previous records</td>
+          </tr>
+          <tr>
+            <td>LTAA / RTAA</td>
+            <td>3 days</td>
+          </tr>
+          <tr>
+            <td>Serious misconduct</td>
+            <td>Escalate when necessary</td>
+          </tr>
+          <tr>
+            <td>Permanent restriction</td>
+            <td>Requires appropriate authority</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Ban Responsibilities</h3>
+    <ol class="rule-list">
+      <li>Confirm the violation before issuing a ban.</li>
+      <li>Review the player's moderation history.</li>
+      <li>Check previous warnings or bans.</li>
+      <li>Select a duration consistent with departmental guidelines.</li>
+      <li>Include an accurate and understandable ban reason.</li>
+      <li>Record the action for future reference.</li>
+    </ol>
+
+    <div class="rule-callout">
+      Moderators must never extend or shorten a ban because of
+      personal relationships, pressure from players or
+      disagreements with other staff members.
+    </div>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">05</div>
+      <div>
+        <div class="rule-eyebrow">Case Review</div>
+        <h2>Investigation & Evidence Handling</h2>
+      </div>
+    </div>
+
+    <p>
+      A moderator must not rely entirely on assumptions, rumours
+      or unverified accusations when investigating a player.
+      Evidence helps ensure that moderation decisions are fair
+      and supported by information.
+    </p>
+
+    <h3>Acceptable Evidence May Include</h3>
+    <ul class="rule-list">
+      <li>Screenshots showing the relevant incident.</li>
+      <li>Video recordings of the incident.</li>
+      <li>Player reports containing relevant information.</li>
+      <li>Available in-game records.</li>
+      <li>Statements from witnesses, where appropriate.</li>
+      <li>Other verifiable information relevant to the case.</li>
+    </ul>
+
+    <h3>Investigation Procedure</h3>
+    <ol class="rule-list">
+      <li>Identify the reported player and alleged violation.</li>
+      <li>Review the available evidence.</li>
+      <li>Determine whether the evidence supports the report.</li>
+      <li>Check whether additional information is necessary.</li>
+      <li>Compare the incident with official game regulations.</li>
+      <li>Decide on an appropriate moderation response.</li>
+      <li>Preserve relevant records for future review.</li>
+    </ol>
+
+    <div class="rule-callout warning">
+      <strong>Evidence Integrity</strong><br/>
+      Never fabricate or alter evidence. Do not disclose private
+      investigation material to unauthorised individuals.
+      Escalate cases involving insufficient or conflicting evidence.
+    </div>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">06</div>
+      <div>
+        <div class="rule-eyebrow">Administrative Integrity</div>
+        <h2>Abuse of Authority</h2>
+      </div>
+    </div>
+
+    <p>
+      Administrative permissions are provided for moderation
+      purposes. They must never be treated as personal privileges.
+      Abuse of authority damages trust between players and staff.
+    </p>
+
+    <h3>Strictly Prohibited Conduct</h3>
+    <ul class="rule-list">
+      <li>Using commands to harass or inconvenience players.</li>
+      <li>Issuing false warnings, kicks or bans.</li>
+      <li>Using destructive commands without authorisation.</li>
+      <li>Using abilities to gain unfair gameplay advantages.</li>
+      <li>Using BTools to modify the game without permission.</li>
+      <li>Tracking or monitoring players for personal reasons.</li>
+      <li>Protecting friends from legitimate disciplinary action.</li>
+      <li>Interfering with another moderator's investigation.</li>
+      <li>Sharing administrative access with unauthorised individuals.</li>
+      <li>Threatening players through staff authority.</li>
+    </ul>
+
+    <h3>Possible Disciplinary Consequences</h3>
+    <ul class="rule-list">
+      <li>Internal staff warning.</li>
+      <li>Formal investigation.</li>
+      <li>Temporary suspension of administrative permissions.</li>
+      <li>Removal from Game Moderation duties.</li>
+      <li>Escalation to the Board of Moderation or Management.</li>
+    </ul>
+
+    <div class="rule-callout danger">
+      Serious incidents may be escalated directly without
+      following ordinary internal warning stages.
+    </div>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">07</div>
+      <div>
+        <div class="rule-eyebrow">Department Hierarchy</div>
+        <h2>Staff Cooperation & Chain of Command</h2>
+      </div>
+    </div>
+
+    <p>
+      The Game Moderation Department operates under an established
+      Chain of Command. Every staff member must understand their
+      position, responsibilities and reporting structure.
+    </p>
+
+    <h3>Staff Responsibilities</h3>
+    <ul class="rule-list">
+      <li>Respect the authority of higher-ranking personnel.</li>
+      <li>Follow legitimate instructions from authorised supervisors.</li>
+      <li>Avoid bypassing the Chain of Command without a valid reason.</li>
+      <li>Cooperate during internal investigations.</li>
+      <li>Report serious incidents to appropriate senior staff.</li>
+      <li>Avoid publicly discussing confidential staff matters.</li>
+      <li>Respect decisions made through authorised procedures.</li>
+    </ul>
+
+    <h3>When to Escalate a Case</h3>
+    <ul class="rule-list">
+      <li>The situation involves a serious or repeated violation.</li>
+      <li>The moderator is uncertain about the correct punishment.</li>
+      <li>The player disputes an action and further review is necessary.</li>
+      <li>Evidence is unclear or contradictory.</li>
+      <li>The case involves another staff member.</li>
+      <li>The situation exceeds the moderator's assigned authority.</li>
+    </ul>
+
+    <div class="rule-callout">
+      A moderator should never feel required to make a decision
+      beyond their authority just to appear capable.
+    </div>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">08</div>
+      <div>
+        <div class="rule-eyebrow">Special Operations</div>
+        <h2>Events & Special Operations</h2>
+      </div>
+    </div>
+
+    <p>
+      Official events may require additional coordination between
+      Game Moderators, event organisers and senior personnel.
+      Moderators must prioritise fair participation and uninterrupted
+      gameplay.
+    </p>
+
+    <h3>Event Responsibilities</h3>
+    <ul class="rule-list">
+      <li>Monitor player behaviour throughout the event.</li>
+      <li>Respond to violations without unnecessarily disrupting participants.</li>
+      <li>Coordinate with event organisers when intervention is required.</li>
+      <li>Avoid restricted administrative abilities without approval.</li>
+      <li>Do not interfere with event structures or arrangements.</li>
+      <li>Report serious incidents to the appropriate supervisor.</li>
+    </ul>
+
+    <h3>Command Restrictions During Events</h3>
+    <ul class="rule-list">
+      <li><code>:fly</code> must not be used unless specifically authorised.</li>
+      <li><code>:btools</code> must not be used to alter event structures without approval.</li>
+      <li><code>:track</code> must only be used for legitimate moderation purposes.</li>
+      <li>Teleportation must have a clear operational reason.</li>
+      <li>Destructive commands must never be used for entertainment or disruption.</li>
+    </ul>
+  </div>
+
+  <div class="rule-step">
+    <div class="rule-heading">
+      <div class="rule-number">09</div>
+      <div>
+        <div class="rule-eyebrow">Staff Accountability</div>
+        <h2>Accountability & Responsibility</h2>
+      </div>
+    </div>
+
+    <p>
+      Every Game Moderator is accountable for their actions,
+      whether performed during an official shift, an event
+      or another moderation-related activity.
+    </p>
+
+    <h3>All Staff Members Must</h3>
+    <ul class="rule-list">
+      <li>Accept responsibility for mistakes.</li>
+      <li>Report accidental command misuse immediately.</li>
+      <li>Cooperate with internal reviews.</li>
+      <li>Provide truthful information during investigations.</li>
+      <li>Follow corrective instructions from senior personnel.</li>
+      <li>Maintain confidentiality regarding internal matters.</li>
+      <li>Demonstrate continuous improvement in moderation standards.</li>
+    </ul>
+
+    <div class="rule-callout warning">
+      Failure to comply with departmental regulations may result
+      in disciplinary action, suspension or removal from the department.
+    </div>
+  </div>
+
+  <div class="rule-final">
+    <span class="rule-eyebrow">MIRIRBLX · GAME MODERATION DEPARTMENT</span>
+    <h2>DISCIPLINE. INTEGRITY. RESPONSIBILITY.</h2>
+    <p>
+      Game Moderation is built upon discipline, fairness,
+      responsibility and integrity. A moderator is appointed
+      to protect the community, uphold established regulations
+      and maintain a professional environment.
+    </p>
+    <p>
+      Every member must understand that authority comes with
+      accountability. A position within the department must
+      be upheld through responsible conduct, consistent
+      judgement and respect for the community.
+    </p>
+    <h3>Authority Requires Responsibility.</h3>
+  </div>
+
+</section>
+
+<section class="page" id="game-procedures">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION DEPARTMENT</span>
+    <h1>Moderation Procedures</h1>
+    <p>Official procedures for player investigations, moderation actions, complaints, appeals and case management.</p>
+  </div>
+
+  <style>
+    #game-procedures .procedure-step {
+      display:grid;
+      grid-template-columns:48px 1fr;
+      gap:16px;
+      padding:23px;
+      margin:17px 0;
+      background:linear-gradient(145deg,#191919,#101010);
+      border:1px solid #333;
+      border-radius:14px;
+    }
+    #game-procedures .procedure-number {
+      width:40px;height:40px;
+      display:grid;place-items:center;
+      border:1px solid #777;border-radius:10px;
+      color:#fff;font-weight:800;font-size:13px;
+    }
+    #game-procedures .procedure-content h2 {
+      color:#fff;font-size:18px;margin:3px 0 12px;
+    }
+    #game-procedures .procedure-content p,
+    #game-procedures .procedure-content li {
+      color:#c3c3c3;font-size:14px;line-height:1.75;
+    }
+    #game-procedures .procedure-content ul {
+      padding-left:20px;margin:12px 0;
+    }
+    #game-procedures .procedure-content li {margin:7px 0;}
+    #game-procedures .procedure-label {
+      display:block;color:#888;font-size:10px;
+      font-weight:800;letter-spacing:2px;
+      text-transform:uppercase;margin-bottom:7px;
+    }
+    #game-procedures .procedure-note {
+      padding:15px 17px;margin-top:14px;
+      background:#222;border-left:3px solid #aaa;
+      border-radius:7px;color:#ddd;
+      font-size:13px;line-height:1.7;
+    }
+    #game-procedures .procedure-example {
+      padding:15px;margin-top:13px;
+      background:#090909;border:1px solid #383838;
+      border-radius:9px;color:#eee;
+      font-size:13px;line-height:1.7;
+    }
+    #game-procedures .procedure-table-wrap {
+      overflow-x:auto;margin-top:14px;
+      border:1px solid #333;border-radius:10px;
+    }
+    #game-procedures .procedure-table {
+      width:100%;min-width:430px;border-collapse:collapse;
+    }
+    #game-procedures .procedure-table th,
+    #game-procedures .procedure-table td {
+      padding:13px 15px;text-align:left;
+      border-bottom:1px solid #303030;
+      font-size:13px;line-height:1.6;
+    }
+    #game-procedures .procedure-table th {
+      background:#242424;color:#fff;
+    }
+    #game-procedures .procedure-table td {color:#c5c5c5;}
+    #game-procedures .procedure-table tr:last-child td {border-bottom:none;}
+    #game-procedures .procedure-final {
+      padding:23px;margin-top:24px;
+      background:linear-gradient(145deg,#222,#111);
+      border:1px solid #444;border-radius:14px;
+    }
+    #game-procedures .procedure-final h2 {
+      color:#fff;margin:0 0 10px;font-size:18px;
+    }
+    #game-procedures .procedure-final p {
+      color:#bbb;line-height:1.7;font-size:14px;
+    }
+    @media(max-width:600px) {
+      #game-procedures .procedure-step {
+        grid-template-columns:1fr;gap:12px;padding:19px;
+      }
+    }
+  </style>
+
+  <!-- 01 -->
+  <div class="procedure-step">
+    <div class="procedure-number">01</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Initial Assessment</span>
+      <h2>Identify the Situation</h2>
+      <p>Before taking any moderation action, the moderator must understand the situation and identify the player involved.</p>
+      <ul>
+        <li>Identify the player's username.</li>
+        <li>Understand the reported behaviour or incident.</li>
+        <li>Review the information provided in the report.</li>
+        <li>Determine whether the report contains reasonable evidence.</li>
+        <li>Avoid making decisions based on assumptions or personal conflicts.</li>
+      </ul>
+      <div class="procedure-note">
+        A report does not automatically prove that a player is guilty. Every case must be reviewed before action is taken.
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="procedure-step">
+    <div class="procedure-number">02</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Temporary Isolation</span>
+      <h2>Temporary Jail Procedure</h2>
+      <p>If the player is still in-game, the moderator may use <code>:jail</code> to temporarily isolate the player during an authorised moderation investigation.</p>
+      <ul>
+        <li>Prevent the reported disruption from continuing during the investigation.</li>
+        <li>Provide a controlled environment for communication.</li>
+        <li>Allow the moderator to review the incident without unnecessary interference.</li>
+        <li>Keep the isolation limited to the time reasonably required for the check.</li>
+      </ul>
+      <div class="procedure-note">
+        <strong>Important:</strong> Jail is not an automatic punishment. It must not be used for personal reasons, harassment, intimidation or entertainment. Release the player if the investigation does not establish a violation.
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="procedure-step">
+    <div class="procedure-number">03</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Player Identification</span>
+      <h2>Introduce the Investigation</h2>
+      <p>Once the player has been isolated, the moderator must explain that a moderation check is taking place and request a brief introduction.</p>
+      <ul>
+        <li>Ask the player to identify their in-game username.</li>
+        <li>Explain why they have been brought in for a check.</li>
+        <li>Ask the player to cooperate with the moderation process.</li>
+        <li>Keep communication clear and professional.</li>
+      </ul>
+      <div class="procedure-example">
+        Hello. You have been brought here for a moderation check. Please introduce yourself briefly and cooperate with the moderation team.
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="procedure-step">
+    <div class="procedure-number">04</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Player Explanation</span>
+      <h2>Request an Explanation</h2>
+      <p>The moderator must explain the suspected rule violation and allow the player an opportunity to respond.</p>
+      <ul>
+        <li>Identify the rule that may have been violated.</li>
+        <li>Explain the incident being investigated.</li>
+        <li>Allow the player to provide their explanation.</li>
+        <li>Listen without making unnecessary accusations.</li>
+        <li>Consider the explanation together with the available evidence.</li>
+      </ul>
+      <div class="procedure-note">
+        A player's explanation must be considered before a decision is made. Do not pressure the player into admitting something they may not have done.
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="procedure-step">
+    <div class="procedure-number">05</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Evidence & History Review</span>
+      <h2>Review Evidence and Previous Records</h2>
+      <p>Before issuing a warning, kick or ban, the moderator must review the relevant information.</p>
+      <ul>
+        <li>Evidence from the current incident.</li>
+        <li>Player reports or witness statements.</li>
+        <li>Previous warning records.</li>
+        <li>Previous moderation actions.</li>
+        <li>Additional information from other moderators when necessary.</li>
+      </ul>
+      <div class="procedure-note">
+        If the player's history cannot be verified, do not invent or assume previous records. Consult staff members who have access to the relevant records.
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="procedure-step">
+    <div class="procedure-number">06</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Staff Consultation</span>
+      <h2>Consult Higher-Ranking Staff</h2>
+      <p>Moderators must seek guidance when they are uncertain about the situation or the appropriate action.</p>
+      <ul>
+        <li>Evidence is insufficient or conflicting.</li>
+        <li>The player's moderation history is unclear.</li>
+        <li>The incident involves serious misconduct.</li>
+        <li>The proposed punishment exceeds the moderator's authority.</li>
+        <li>The moderator is unsure how the rules apply to the case.</li>
+      </ul>
+      <div class="procedure-note">
+        Refer the matter to a Senior Moderator, Board of Moderation or Management according to the seriousness of the case.
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="procedure-step">
+    <div class="procedure-number">07</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Moderation Decision</span>
+      <h2>Determine the Appropriate Action</h2>
+      <p>After reviewing the evidence and the player's explanation, the moderator must select an action that follows the official Game Moderation rules.</p>
+      <div class="procedure-table-wrap">
+        <table class="procedure-table">
+          <thead>
+            <tr><th>Situation</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>No violation established</td><td>End the investigation and release the player.</td></tr>
+            <tr><td>First eligible warning</td><td><code>:warn</code></td></tr>
+            <tr><td>Second warning-level violation</td><td>Second warning and kick.</td></tr>
+            <tr><td>Further violation after two warnings</td><td>Ban according to the official guidelines.</td></tr>
+            <tr><td>Serious misconduct</td><td>Consult higher-ranking staff and take appropriate action.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="procedure-note">
+        The warning system must not be exceeded. A third warning must not be issued where the official policy requires a ban after two warnings.
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="procedure-step">
+    <div class="procedure-number">08</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Ban Duration</span>
+      <h2>Determine the Ban Duration</h2>
+      <p>Ban duration must follow the player's verified moderation history and the official punishment guidelines.</p>
+      <ul>
+        <li>First confirmed ban record: 3 days.</li>
+        <li>Repeated violations: review previous records before deciding.</li>
+        <li>Serious incidents: refer to higher-ranking staff.</li>
+        <li>Unclear records: do not guess the player's ban history.</li>
+      </ul>
+      <div class="procedure-note">
+        If the previous record cannot be verified, consult staff with access to the records before deciding the ban duration.
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 -->
+  <div class="procedure-step">
+    <div class="procedure-number">09</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Game Complaints</span>
+      <h2>Game Moderation Complaints</h2>
+      <p>Players may submit a complaint if they believe a Game Moderator acted improperly or violated moderation procedures.</p>
+      <ul>
+        <li>Complaints must concern in-game moderation or Game Moderator conduct.</li>
+        <li>The player should identify the moderator involved, if known.</li>
+        <li>The complaint should include a clear explanation of the incident.</li>
+        <li>Relevant screenshots, recordings or other evidence should be provided.</li>
+        <li>False, misleading or intentionally fabricated complaints may be subject to review.</li>
+      </ul>
+      <div class="procedure-note">
+        Game Complaints are strictly for Game Moderation matters. Complaints involving Discord moderators or Discord server actions must be handled through Discord Moderation.
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="procedure-step">
+    <div class="procedure-number">10</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Game Appeals</span>
+      <h2>Game Ban & Punishment Appeals</h2>
+      <p>Players may submit an appeal if they believe an in-game punishment was incorrect, unfair or issued without sufficient justification.</p>
+      <ul>
+        <li>Appeals must concern in-game bans or other Game Moderation punishments.</li>
+        <li>The player must provide their username and relevant punishment details.</li>
+        <li>The player must explain why they believe the punishment should be reviewed.</li>
+        <li>Supporting evidence should be included whenever available.</li>
+        <li>The appeal must be reviewed fairly and without personal bias.</li>
+      </ul>
+      <p>Staff reviewing an appeal should examine the original evidence, moderation records, applicable rules and the circumstances surrounding the punishment.</p>
+      <div class="procedure-note">
+        Submitting an appeal does not guarantee that a punishment will be removed or reduced. The final decision must be based on the available information and authorised review.
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="procedure-step">
+    <div class="procedure-number">11</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Individual Case Management</span>
+      <h2>Game Ticket Policy</h2>
+      <p>All Game Moderation complaints and appeals must be handled through individual tickets to maintain privacy, organisation and professionalism.</p>
+      <ul>
+        <li>One ticket must belong to one player only.</li>
+        <li>One ticket must address one case or issue.</li>
+        <li>Multiple players must never be combined into one ticket.</li>
+        <li>Each player must submit their own complaint or appeal.</li>
+        <li>Staff must keep case discussions within the appropriate ticket.</li>
+        <li>Unrelated issues must be handled through separate tickets.</li>
+      </ul>
+      <div class="procedure-note">
+        <strong>Strict Policy:</strong> A ticket involving multiple players is not permitted. Sharing one ticket among several players creates confusion, weakens case organisation and is considered unprofessional.
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="procedure-step">
+    <div class="procedure-number">12</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Documentation & Closure</span>
+      <h2>Record and Close the Case</h2>
+      <p>Every completed investigation, complaint or appeal must have an appropriate record.</p>
+      <ul>
+        <li>Player username and case reference.</li>
+        <li>Date and time of the incident.</li>
+        <li>Reason for the investigation or appeal.</li>
+        <li>Evidence and relevant records.</li>
+        <li>Action taken or final decision.</li>
+        <li>Name of the staff member handling the case.</li>
+      </ul>
+      <p>Before closing a ticket, staff must ensure that the player has received the appropriate outcome and that the case information has been recorded.</p>
+      <div class="procedure-note">
+        Keep all case information confidential. Do not share private ticket discussions or evidence with unauthorised individuals.
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- 13 -->
+  <div class="procedure-step">
+    <div class="procedure-number">13</div>
+    <div class="procedure-content">
+      <span class="procedure-label">Mandatory Moderation Logging</span>
+      <h2>Record Every Moderation Action</h2>
+
+      <p>
+        Every moderation action must be properly documented in the
+        designated Game Moderation logging channels. No action should
+        be left undocumented.
+      </p>
+
+      <ul>
+        <li>All bans must be recorded in the <strong>Game Bans</strong> channel.</li>
+        <li>Relevant warnings, kicks and other moderation actions must be recorded in the <strong>Moderation Action</strong> channel.</li>
+        <li>Additional case information, explanations and relevant staff notes must be recorded in <strong>Moderation Notes</strong>.</li>
+        <li>Include the player's username and the moderator responsible.</li>
+        <li>Record the reason, date, duration and supporting evidence where applicable.</li>
+        <li>Ensure the information is accurate, clear and submitted promptly after the action.</li>
+      </ul>
+
+      <div class="procedure-note">
+        <strong>Mandatory Requirement:</strong>
+        Every moderation action must have a corresponding record.
+        Failure to document an action may result in accountability
+        review by the Board of Moderation or Management.
+      </div>
+
+      <div class="procedure-example">
+        <strong>Required Logging Channels</strong><br><br>
+        Game Bans — Ban records and ban durations.<br>
+        Moderation Action — Warnings, kicks and other moderation actions.<br>
+        Moderation Notes — Additional explanations, case details and relevant staff notes.
+      </div>
+    </div>
+  </div>
+
+  <div class="procedure-final">
+    <span class="procedure-label">Department Reference</span>
+    <h2>End of Moderation Procedures</h2>
+    <p>All Game Moderators are expected to understand and follow these procedures when conducting investigations, handling complaints, reviewing appeals and managing player cases.</p>
+  </div>
+
+</section>
+
+  
+<section class="page" id="game-actions">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION DEPARTMENT</span>
+    <h1>Moderation Actions</h1>
+    <p>
+      Official enforcement actions, their purposes, appropriate usage
+      and documentation requirements for Game Moderators.
+    </p>
+  </div>
+
+  <style>
+    #game-actions .action-card {
+      display:grid;
+      grid-template-columns:48px 1fr;
+      gap:16px;
+      padding:23px;
+      margin:17px 0;
+      background:linear-gradient(145deg,#191919,#101010);
+      border:1px solid #333;
+      border-radius:14px;
+    }
+
+    #game-actions .action-number {
+      width:40px;
+      height:40px;
+      display:grid;
+      place-items:center;
+      border:1px solid #777;
+      border-radius:10px;
+      color:#fff;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    #game-actions .action-label {
+      display:block;
+      color:#888;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:7px;
+    }
+
+    #game-actions .action-content h2 {
+      color:#fff;
+      font-size:18px;
+      margin:3px 0 12px;
+    }
+
+    #game-actions .action-content p,
+    #game-actions .action-content li {
+      color:#c3c3c3;
+      font-size:14px;
+      line-height:1.75;
+    }
+
+    #game-actions .action-content ul {
+      padding-left:20px;
+      margin:12px 0;
+    }
+
+    #game-actions .action-content li {
+      margin:7px 0;
+    }
+
+    #game-actions .action-command {
+      display:inline-block;
+      padding:7px 12px;
+      margin:4px 0 10px;
+      background:#080808;
+      border:1px solid #444;
+      border-radius:7px;
+      color:#fff;
+      font-family:monospace;
+      font-size:13px;
+    }
+
+    #game-actions .action-note {
+      padding:15px 17px;
+      margin-top:14px;
+      background:#222;
+      border-left:3px solid #aaa;
+      border-radius:7px;
+      color:#ddd;
+      font-size:13px;
+      line-height:1.7;
+    }
+
+    #game-actions .action-table-wrap {
+      overflow-x:auto;
+      margin-top:14px;
+      border:1px solid #333;
+      border-radius:10px;
+    }
+
+    #game-actions .action-table {
+      width:100%;
+      min-width:420px;
+      border-collapse:collapse;
+    }
+
+    #game-actions .action-table th,
+    #game-actions .action-table td {
+      padding:13px 15px;
+      text-align:left;
+      border-bottom:1px solid #303030;
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    #game-actions .action-table th {
+      background:#242424;
+      color:#fff;
+    }
+
+    #game-actions .action-table td {
+      color:#c5c5c5;
+    }
+
+    #game-actions .action-table tr:last-child td {
+      border-bottom:none;
+    }
+
+    #game-actions .action-final {
+      padding:23px;
+      margin-top:24px;
+      background:linear-gradient(145deg,#222,#111);
+      border:1px solid #444;
+      border-radius:14px;
+    }
+
+    #game-actions .action-final h2 {
+      color:#fff;
+      margin:0 0 10px;
+      font-size:18px;
+    }
+
+    #game-actions .action-final p {
+      color:#bbb;
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    @media(max-width:600px) {
+      #game-actions .action-card {
+        grid-template-columns:1fr;
+        gap:12px;
+        padding:19px;
+      }
+    }
+  </style>
+
+  <!-- 01 -->
+  <div class="action-card">
+    <div class="action-number">01</div>
+    <div class="action-content">
+      <span class="action-label">First-Level Enforcement</span>
+      <h2>Warning</h2>
+      <code class="action-command">:warn</code>
+
+      <p>
+        A warning is a formal notification issued to a player who
+        violates an established game rule. It informs the player
+        about their misconduct and gives them an opportunity to
+        correct their behaviour.
+      </p>
+
+      <ul>
+        <li>Used for eligible first-time violations.</li>
+        <li>The moderator must provide a clear and accurate reason.</li>
+        <li>The warning must be relevant to an actual rule violation.</li>
+        <li>Warning records must be maintained for future reference.</li>
+      </ul>
+
+      <div class="action-note">
+        <strong>Warning Limit:</strong> Game Moderation allows a maximum
+        of two warnings under the established warning system.
+        A third warning must not be issued when the next violation
+        requires a ban.
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="action-card">
+    <div class="action-number">02</div>
+    <div class="action-content">
+      <span class="action-label">Server Removal</span>
+      <h2>Kick</h2>
+      <code class="action-command">:kick</code>
+
+      <p>
+        A kick removes a player from the current game server.
+        It may be used as part of the warning system or when
+        immediate server removal is necessary.
+      </p>
+
+      <ul>
+        <li>Used following the second warning under the warning system.</li>
+        <li>May be used to stop ongoing disruption when justified.</li>
+        <li>A clear reason must be provided.</li>
+        <li>A kick does not automatically count as a ban.</li>
+      </ul>
+
+      <div class="action-note">
+        Kicking a player must never be used to avoid proper investigation
+        or as a personal response to an argument.
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="action-card">
+    <div class="action-number">03</div>
+    <div class="action-content">
+      <span class="action-label">Temporary Restriction</span>
+      <h2>Temporary Ban</h2>
+      <code class="action-command">:tempban</code>
+
+      <p>
+        A temporary ban restricts a player's access to the game
+        for a specified period. It is used when a violation
+        requires a stronger enforcement action.
+      </p>
+
+      <ul>
+        <li>The duration must follow the official ban guidelines.</li>
+        <li>Review the player's verified moderation history.</li>
+        <li>Provide a clear and accurate ban reason.</li>
+        <li>Record the ban duration and responsible moderator.</li>
+        <li>Refer uncertain cases to higher-ranking staff.</li>
+      </ul>
+
+      <div class="action-note">
+        The first confirmed ban record is generally 3 days.
+        Repeated violations must be assessed using verified records
+        and the applicable punishment guidelines.
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="action-card">
+    <div class="action-number">04</div>
+    <div class="action-content">
+      <span class="action-label">Permanent Restriction</span>
+      <h2>Permanent Ban</h2>
+      <code class="action-command">:permban / :ban</code>
+
+      <p>
+        A permanent ban prevents a player from accessing the game
+        indefinitely. This is a serious moderation action and
+        must only be applied under the authorised policy.
+      </p>
+
+      <ul>
+        <li>Must be supported by sufficient evidence.</li>
+        <li>Must follow the official permanent-ban policy.</li>
+        <li>Must be reviewed or approved by authorised higher-ranking staff.</li>
+        <li>The reason and relevant evidence must be documented.</li>
+        <li>The action must be recorded in Game Bans.</li>
+      </ul>
+
+      <div class="action-note">
+        Moderators must never issue permanent bans because of
+        personal disagreements, retaliation or unsupported accusations.
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="action-card">
+    <div class="action-number">05</div>
+    <div class="action-content">
+      <span class="action-label">Punishment Removal</span>
+      <h2>Unban</h2>
+      <code class="action-command">:unban</code>
+
+      <p>
+        An unban removes an existing game ban and restores the
+        player's ability to access the game, subject to any
+        remaining restrictions.
+      </p>
+
+      <ul>
+        <li>May follow an approved game appeal.</li>
+        <li>May be issued when a punishment is confirmed to be incorrect.</li>
+        <li>May be authorised by Management or the appropriate staff.</li>
+        <li>The reason for removing the ban must be documented.</li>
+        <li>The original ban record must remain available for reference.</li>
+      </ul>
+
+      <div class="action-note">
+        An unban must not be issued without proper authorisation
+        or a valid reason.
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="action-card">
+    <div class="action-number">06</div>
+    <div class="action-content">
+      <span class="action-label">Investigation Control</span>
+      <h2>Jail</h2>
+      <code class="action-command">:jail</code>
+
+      <p>
+        Jail temporarily isolates a player during an authorised
+        moderation investigation. It allows the moderator to
+        conduct a check without unnecessary interference.
+      </p>
+
+      <ul>
+        <li>Use only for legitimate moderation purposes.</li>
+        <li>Explain the purpose of the investigation to the player.</li>
+        <li>Do not use jail for entertainment, harassment or intimidation.</li>
+        <li>Keep the investigation reasonably brief.</li>
+        <li>Release the player when the check is completed unless another authorised action is required.</li>
+      </ul>
+
+      <div class="action-note">
+        Jail is an investigation measure, not an automatic punishment.
+        Its use does not establish that the player has violated a rule.
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 -->
+  <div class="action-card">
+    <div class="action-number">07</div>
+    <div class="action-content">
+      <span class="action-label">Moderation Documentation</span>
+      <h2>Action Logging</h2>
+
+      <p>
+        Every moderation action must be recorded in the appropriate
+        logging channel. Documentation is mandatory and must be
+        completed accurately.
+      </p>
+
+      <div class="action-table-wrap">
+        <table class="action-table">
+          <thead>
+            <tr>
+              <th>Moderation Action</th>
+              <th>Logging Location</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Warning</td><td>Moderation Action</td></tr>
+            <tr><td>Kick</td><td>Moderation Action</td></tr>
+            <tr><td>Jail / Release</td><td>Moderation Action</td></tr>
+            <tr><td>Temporary Ban</td><td>Game Bans</td></tr>
+            <tr><td>Permanent Ban</td><td>Game Bans</td></tr>
+            <tr><td>Unban</td><td>Game Bans</td></tr>
+            <tr><td>Additional Case Information</td><td>Moderation Notes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Each record should include:</p>
+      <ul>
+        <li>Player username.</li>
+        <li>Action taken and reason.</li>
+        <li>Moderator responsible.</li>
+        <li>Date and time.</li>
+        <li>Duration, where applicable.</li>
+        <li>Evidence or case reference, where applicable.</li>
+      </ul>
+
+      <div class="action-note">
+        Failure to document moderation actions may result in an
+        accountability review by the Board of Moderation or Management.
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 -->
+  <div class="action-card">
+    <div class="action-number">08</div>
+    <div class="action-content">
+      <span class="action-label">Staff Accountability</span>
+      <h2>Misuse of Moderation Authority</h2>
+
+      <p>
+        Moderation commands are provided for official department
+        responsibilities. They must never be used to obtain personal
+        advantages or interfere with players unfairly.
+      </p>
+
+      <ul>
+        <li>Do not issue punishments without reasonable grounds.</li>
+        <li>Do not use commands to harass or intimidate players.</li>
+        <li>Do not falsify, delete or manipulate moderation records.</li>
+        <li>Do not remove another staff member's action without authorisation.</li>
+        <li>Do not use administrative privileges for personal benefit.</li>
+        <li>Cooperate with investigations involving your own actions.</li>
+      </ul>
+
+      <div class="action-note">
+        Misuse of authority may lead to an internal staff investigation
+        and disciplinary action according to the department's
+        established policies.
+      </div>
+    </div>
+  </div>
+
+  <div class="action-final">
+    <span class="action-label">Department Reference</span>
+    <h2>Moderation Actions & Enforcement</h2>
+    <p>
+      All Game Moderators must understand the purpose, limitations
+      and documentation requirements of each moderation action.
+      All commands must be used responsibly and within the authority
+      of their assigned position.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- GAME WARNING SYSTEM -->
+<section class="page" id="game-warnings">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION / WARNING SYSTEM</span>
+    <h1>Warning System</h1>
+    <p>Official warning stages, enforcement requirements and warning limitations for Game Moderators.</p>
+  </div>
+
+  <style>
+    #game-warnings .policy-card,
+    #game-bans .policy-card,
+    #game-reports .policy-card,
+    #game-evidence .policy-card,
+    #game-responsibilities .policy-card,
+    #game-escalation .policy-card {
+      padding:23px;
+      margin:17px 0;
+      background:linear-gradient(145deg,#191919,#101010);
+      border:1px solid #333;
+      border-radius:14px;
+    }
+
+    #game-warnings .policy-card h2,
+    #game-bans .policy-card h2,
+    #game-reports .policy-card h2,
+    #game-evidence .policy-card h2,
+    #game-responsibilities .policy-card h2,
+    #game-escalation .policy-card h2 {
+      color:#fff;
+      font-size:18px;
+      margin:0 0 12px;
+    }
+
+    #game-warnings .policy-card p,
+    #game-bans .policy-card p,
+    #game-reports .policy-card p,
+    #game-evidence .policy-card p,
+    #game-responsibilities .policy-card p,
+    #game-escalation .policy-card p,
+    #game-warnings .policy-card li,
+    #game-bans .policy-card li,
+    #game-reports .policy-card li,
+    #game-evidence .policy-card li,
+    #game-responsibilities .policy-card li,
+    #game-escalation .policy-card li {
+      color:#c3c3c3;
+      font-size:14px;
+      line-height:1.75;
+    }
+
+    #game-warnings .policy-card ul,
+    #game-bans .policy-card ul,
+    #game-reports .policy-card ul,
+    #game-evidence .policy-card ul,
+    #game-responsibilities .policy-card ul,
+    #game-escalation .policy-card ul,
+    #game-reports .policy-card ol {
+      padding-left:20px;
+    }
+
+    #game-warnings .policy-card li,
+    #game-bans .policy-card li,
+    #game-reports .policy-card li,
+    #game-evidence .policy-card li,
+    #game-responsibilities .policy-card li,
+    #game-escalation .policy-card li {
+      margin:8px 0;
+    }
+
+    #game-warnings .policy-note,
+    #game-bans .policy-note,
+    #game-reports .policy-note,
+    #game-evidence .policy-note,
+    #game-responsibilities .policy-note,
+    #game-escalation .policy-note {
+      padding:15px 17px;
+      margin-top:15px;
+      background:#222;
+      border-left:3px solid #aaa;
+      border-radius:7px;
+      color:#ddd;
+      font-size:13px;
+      line-height:1.7;
+    }
+
+    #game-warnings .policy-label,
+    #game-bans .policy-label,
+    #game-reports .policy-label,
+    #game-evidence .policy-label,
+    #game-responsibilities .policy-label,
+    #game-escalation .policy-label {
+      display:block;
+      color:#888;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:9px;
+    }
+
+    #game-warnings .policy-stage {
+      display:grid;
+      grid-template-columns:45px 1fr;
+      gap:15px;
+      align-items:start;
+      padding:17px 0;
+      border-bottom:1px solid #333;
+    }
+
+    #game-warnings .policy-stage:last-child {
+      border-bottom:none;
+    }
+
+    #game-warnings .stage-number {
+      width:37px;
+      height:37px;
+      display:grid;
+      place-items:center;
+      border:1px solid #777;
+      border-radius:9px;
+      color:#fff;
+      font-weight:800;
+      font-size:12px;
+    }
+
+    #game-warnings .policy-stage h3 {
+      color:#fff;
+      font-size:15px;
+      margin:2px 0 6px;
+    }
+
+    #game-warnings .policy-stage p {
+      margin:0;
+    }
+
+    #game-bans .ban-duration {
+      font-size:25px;
+      color:#fff;
+      font-weight:800;
+      margin:8px 0;
+    }
+
+    @media(max-width:600px) {
+      #game-warnings .policy-card,
+      #game-bans .policy-card,
+      #game-reports .policy-card,
+      #game-evidence .policy-card,
+      #game-responsibilities .policy-card,
+      #game-escalation .policy-card {
+        padding:19px;
+      }
+    }
+  </style>
+
+  <div class="policy-card">
+    <span class="policy-label">Official Enforcement Structure</span>
+    <h2>Warning Stages</h2>
+
+    <div class="policy-stage">
+      <div class="stage-number">01</div>
+      <div>
+        <h3>First Warning</h3>
+        <p>Issue <code>:warn</code> when a player commits an eligible first warning-level violation. Clearly explain the rule that was violated.</p>
+      </div>
+    </div>
+
+    <div class="policy-stage">
+      <div class="stage-number">02</div>
+      <div>
+        <h3>Second Warning</h3>
+        <p>If the player commits another warning-level violation, issue the second warning and kick the player from the server.</p>
+      </div>
+    </div>
+
+    <div class="policy-stage">
+      <div class="stage-number">03</div>
+      <div>
+        <h3>Further Violation</h3>
+        <p>Any further violation after two warnings must proceed to a ban according to the player's verified moderation history and applicable guidelines.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Moderator Requirements</span>
+    <h2>Warning Issuance Standards</h2>
+    <ul>
+      <li>Warnings must only be issued for identifiable rule violations.</li>
+      <li>Moderators must provide a clear and accurate reason.</li>
+      <li>Warnings must not be used to threaten or intimidate players.</li>
+      <li>Personal disagreements must never influence warning decisions.</li>
+      <li>Previous warnings must be checked before issuing another warning.</li>
+      <li>Every warning must be documented in the appropriate logging channel.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Important Restrictions</span>
+    <h2>Warning Limitations</h2>
+    <p>The standard Game Moderation warning process allows a maximum of two warnings.</p>
+    <div class="policy-note">
+      Do not issue a third warning. When a player commits another violation after receiving two warnings, the case must proceed according to the ban guidelines.
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Accountability</span>
+    <h2>Warning Records</h2>
+    <p>Moderators must ensure that warnings and related actions are properly documented for future reference.</p>
+    <ul>
+      <li>Player username.</li>
+      <li>Warning reason.</li>
+      <li>Moderator responsible.</li>
+      <li>Date and time.</li>
+      <li>Relevant evidence or case reference.</li>
+    </ul>
+  </div>
+
+</section>
+
+
+<!-- GAME BAN GUIDELINES -->
+<section class="page" id="game-bans">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION / BAN GUIDELINES</span>
+    <h1>Ban Guidelines</h1>
+    <p>Official ban duration standards, moderation history requirements and punishment considerations.</p>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Standard First Record</span>
+    <h2>First Recorded Ban</h2>
+    <div class="ban-duration">3 Days</div>
+    <p>The standard duration for a player's first confirmed ban record is three days.</p>
+    <ul>
+      <li>Verify that the player has no previous confirmed ban record.</li>
+      <li>Confirm the violation and supporting evidence.</li>
+      <li>Provide a clear reason for the ban.</li>
+      <li>Record the action in Game Bans.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Repeat Offences</span>
+    <h2>Further Ban Records</h2>
+    <p>For players with previous confirmed moderation records, the ban duration must be assessed according to their history and the applicable violation guidelines.</p>
+    <ul>
+      <li>Review previous confirmed bans.</li>
+      <li>Identify repeated or escalating violations.</li>
+      <li>Consider the seriousness of the current incident.</li>
+      <li>Consult higher-ranking staff if the appropriate duration is unclear.</li>
+    </ul>
+    <div class="policy-note">
+      Never invent a player's previous record or increase a ban duration based on unverified information.
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Specific Violation Category</span>
+    <h2>LTAA / RTAA</h2>
+    <div class="ban-duration">3 Days</div>
+    <p>The standard ban duration for LTAA / RTAA violations is three days.</p>
+    <ul>
+      <li>Confirm the applicable violation.</li>
+      <li>Review available evidence.</li>
+      <li>Document the reason accurately.</li>
+      <li>Record the ban in Game Bans.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Serious Enforcement</span>
+    <h2>Permanent Ban Considerations</h2>
+    <p>Permanent bans are serious actions and must follow the department's authorisation requirements.</p>
+    <ul>
+      <li>Ensure sufficient evidence exists.</li>
+      <li>Refer the case to authorised higher-ranking staff.</li>
+      <li>Do not issue permanent bans outside assigned authority.</li>
+      <li>Maintain a complete record of the decision.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Review Requirements</span>
+    <h2>Before Issuing a Ban</h2>
+    <ul>
+      <li>Verify the player's identity.</li>
+      <li>Review the current violation.</li>
+      <li>Check the player's moderation history.</li>
+      <li>Confirm the correct duration.</li>
+      <li>Consult higher-ranking staff when uncertain.</li>
+      <li>Document the action immediately after it is issued.</li>
+    </ul>
+    <div class="policy-note">
+      All bans and unbans must be recorded in Game Bans. Additional case details must be maintained in Moderation Notes when relevant.
+    </div>
+  </div>
+
+</section>
+
+
+<!-- GAME PLAYER REPORTS -->
+<section class="page" id="game-reports">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION / REPORTS</span>
+    <h1>Player Reports</h1>
+    <p>Procedures for receiving, reviewing and investigating player-submitted reports.</p>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Report Handling</span>
+    <h2>Report Review Process</h2>
+
+    <div class="policy-stage">
+      <div class="stage-number">01</div>
+      <div>
+        <h3>Review the Submission</h3>
+        <p>Read the submitted report and identify the nature of the complaint. Determine whether it concerns an actual in-game incident.</p>
+      </div>
+    </div>
+
+    <div class="policy-stage">
+      <div class="stage-number">02</div>
+      <div>
+        <h3>Identify the Reported Player</h3>
+        <p>Confirm the username and any available information needed to identify the player involved.</p>
+      </div>
+    </div>
+
+    <div class="policy-stage">
+      <div class="stage-number">03</div>
+      <div>
+        <h3>Review the Evidence</h3>
+        <p>Examine screenshots, recordings, witness information and other relevant material supplied with the report.</p>
+      </div>
+    </div>
+
+    <div class="policy-stage">
+      <div class="stage-number">04</div>
+      <div>
+        <h3>Assess the Incident</h3>
+        <p>Determine whether the available information establishes a violation of the official game rules.</p>
+      </div>
+    </div>
+
+    <div class="policy-stage">
+      <div class="stage-number">05</div>
+      <div>
+        <h3>Determine the Outcome</h3>
+        <p>Take appropriate action, request further information or escalate the report to higher-ranking staff.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Report Standards</span>
+    <h2>Valid Report Requirements</h2>
+    <ul>
+      <li>Identify the player involved whenever possible.</li>
+      <li>Explain what happened and when it occurred.</li>
+      <li>Provide relevant evidence when available.</li>
+      <li>Include enough information for staff to review the incident.</li>
+      <li>Keep the report related to the in-game environment.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">False or Misleading Reports</span>
+    <h2>Report Integrity</h2>
+    <p>Reports must be submitted honestly and must not be used to target, harass or deliberately mislead the moderation team.</p>
+    <ul>
+      <li>Do not fabricate evidence.</li>
+      <li>Do not intentionally provide false information.</li>
+      <li>Do not submit reports to settle personal disputes.</li>
+      <li>Review suspicious or contradictory submissions carefully.</li>
+    </ul>
+    <div class="policy-note">
+      A report that cannot be verified should not automatically result in punishment against the reported player.
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Department Scope</span>
+    <h2>Game Reports Only</h2>
+    <p>This section covers reports concerning in-game players and incidents. Complaints about Discord moderation must be directed to the Discord Moderation Department.</p>
+  </div>
+
+</section>
+
+
+<!-- GAME EVIDENCE AND RECORDS -->
+<section class="page" id="game-evidence">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION / RECORDS</span>
+    <h1>Evidence & Records</h1>
+    <p>Documentation standards, evidence handling and record management for Game Moderation cases.</p>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Documentation Standards</span>
+    <h2>Required Case Information</h2>
+    <p>Every moderation case must contain sufficient information to explain what happened and why a particular action was taken.</p>
+    <ul>
+      <li>Player username and identification.</li>
+      <li>Date and time of the incident.</li>
+      <li>Reason for the investigation or action.</li>
+      <li>Relevant rule or policy involved.</li>
+      <li>Supporting evidence.</li>
+      <li>Action taken and its duration, where applicable.</li>
+      <li>Name of the moderator responsible.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Evidence Review</span>
+    <h2>Evidence Requirements</h2>
+    <ul>
+      <li>Evidence must be relevant to the reported incident.</li>
+      <li>Review the context instead of relying on isolated statements.</li>
+      <li>Do not alter evidence to change its meaning.</li>
+      <li>Do not present assumptions as confirmed facts.</li>
+      <li>Identify missing or unclear information.</li>
+      <li>Keep original evidence available whenever possible.</li>
+    </ul>
+    <div class="policy-note">
+      Evidence must be reviewed fairly. A screenshot or recording should be considered together with the surrounding circumstances.
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Official Logging Locations</span>
+    <h2>Moderation Record Channels</h2>
+    <ul>
+      <li><strong>Game Bans:</strong> All ban and unban records, including relevant durations and reasons.</li>
+      <li><strong>Moderation Action:</strong> Warnings, kicks, jail, release and other in-game moderation actions.</li>
+      <li><strong>Moderation Notes:</strong> Additional explanations, investigation details and relevant staff notes.</li>
+    </ul>
+    <div class="policy-note">
+      Every moderation action must be logged. Do not leave an action undocumented, even if the incident appears minor.
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Record Integrity</span>
+    <h2>Confidentiality & Accuracy</h2>
+    <ul>
+      <li>Keep case information within authorised staff channels.</li>
+      <li>Do not share private evidence with unauthorised individuals.</li>
+      <li>Do not delete or modify records to hide previous actions.</li>
+      <li>Correct inaccurate records through an authorised process.</li>
+      <li>Keep records organised for future review and appeals.</li>
+    </ul>
+  </div>
+
+</section>
+
+
+<!-- GAME STAFF RESPONSIBILITIES -->
+<section class="page" id="game-responsibilities">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION / STAFF</span>
+    <h1>Staff Responsibilities</h1>
+    <p>Professional conduct, assigned duties and accountability requirements for all Game Moderators.</p>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Professional Conduct</span>
+    <h2>Expected Staff Behaviour</h2>
+    <ul>
+      <li>Remain calm and professional when interacting with players.</li>
+      <li>Communicate clearly and respectfully.</li>
+      <li>Remain impartial when handling reports and disputes.</li>
+      <li>Avoid unnecessary arguments or personal conflicts.</li>
+      <li>Do not use staff status to intimidate players.</li>
+      <li>Maintain professional behaviour even when players are uncooperative.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Administrative Authority</span>
+    <h2>Responsible Use of Permissions</h2>
+    <ul>
+      <li>Use administrative commands only for authorised duties.</li>
+      <li>Understand the purpose and limitations of each command.</li>
+      <li>Do not use privileges for personal advantages.</li>
+      <li>Do not interfere with other staff members' work without justification.</li>
+      <li>Never misuse commands to harass or unfairly punish players.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Department Procedures</span>
+    <h2>Operational Responsibilities</h2>
+    <ul>
+      <li>Follow the official Game Moderation handbook.</li>
+      <li>Review evidence before taking enforcement action.</li>
+      <li>Follow the warning and ban guidelines.</li>
+      <li>Handle player complaints and appeals professionally.</li>
+      <li>Maintain complete moderation records.</li>
+      <li>Follow the established chain of command.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Cooperation</span>
+    <h2>Working With Other Staff</h2>
+    <ul>
+      <li>Cooperate with authorised investigations.</li>
+      <li>Provide accurate information when requested.</li>
+      <li>Assist other moderators within assigned responsibilities.</li>
+      <li>Report serious incidents to higher-ranking staff.</li>
+      <li>Respect staff decisions and authorised instructions.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Accountability</span>
+    <h2>Individual Responsibility</h2>
+    <p>Every Game Moderator is responsible for their own conduct, decisions and administrative actions.</p>
+    <div class="policy-note">
+      Being a moderator does not place anyone above the department's rules. Staff members are also subject to review when misconduct or misuse of authority is reported.
+    </div>
+  </div>
+
+</section>
+
+
+<!-- GAME ESCALATION PROCEDURES -->
+<section class="page" id="game-escalation">
+
+  <div class="page-hero">
+    <span class="eyebrow">GAME MODERATION / ESCALATION</span>
+    <h1>Escalation Procedures</h1>
+    <p>Guidelines for referring cases to higher-ranking staff when additional authority, investigation or review is required.</p>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Escalation Conditions</span>
+    <h2>When to Escalate a Case</h2>
+    <ul>
+      <li>Unclear interpretation of an official game rule.</li>
+      <li>Serious or repeated violations.</li>
+      <li>Insufficient, conflicting or disputed evidence.</li>
+      <li>Uncertainty about the correct punishment or ban duration.</li>
+      <li>Cases involving a member of the moderation team.</li>
+      <li>Reports concerning possible staff misconduct.</li>
+      <li>Situations requiring permissions beyond the moderator's authority.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <span class="policy-label">Escalation Process</span>
+    <h2>How to Refer a Case</h2>
+
+    <div class="policy-stage">
+      <div class="stage-number">01</div>
+      <div>
+        <h3>Identify the Issue</h3>
+        <p>Determine why the case requires higher-level review and identify the specific concern.</p>
+      </div>
+    </div>
+
+    <div class="policy-stage">
+      <div class="stage-number">02</div>
+      <div>
+        <h3>Prepare Relevant Information</h3>
+        <p>Collect the player's username, inciden
+
+  font-size: 20px;
+}
+</style>
+
+
+<!-- DISCORD MODERATION DEPARTMENT -->
+
+</section>
+
+<style>
+.discord-dept {
+  color: #ededed;
+  width: 100%;
+}
+
+.discord-dept .discord-hero {
+  padding: 32px 25px;
+  border: 1px solid #3b3b3b;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#202020,#111 62%,#0b0b0b);
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.discord-dept .discord-hero:after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -75px;
+  top: -95px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(255,255,255,.018),0 0 0 44px rgba(255,255,255,.012);
+  pointer-events: none;
+}
+
+.discord-dept .discord-eyebrow {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.discord-dept .discord-hero h1 {
+  color: #fff;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.discord-dept .discord-hero p {
+  color: #aaa;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.discord-dept .discord-nav {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 13px;
+  background: #101010;
+  border: 1px solid #303030;
+  border-radius: 9px;
+}
+
+.discord-dept .discord-nav button {
+  min-height: 48px;
+  background: linear-gradient(145deg,#191919,#111);
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #bbb;
+  text-align: left;
+  padding: 14px;
+  font-size: 12px;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.discord-dept .discord-nav button:hover,
+.discord-dept .discord-nav button.active {
+  background: linear-gradient(145deg,#292929,#1b1b1b);
+  border-color: #888;
+  color: #fff;
+}
+
+.discord-dept .discord-content {
+  display: none;
+}
+
+.discord-dept .discord-content.active {
+  display: block;
+  animation: discordFade .2s ease;
+}
+
+@keyframes discordFade {
+  from {opacity:0;transform:translateY(5px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.discord-dept .discord-card {
+  background: linear-gradient(145deg,#191919,#101010);
+  border: 1px solid #303030;
+  border-radius: 8px;
+  padding: 23px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.discord-dept .discord-card h2 {
+  color: #fff;
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+
+.discord-dept .discord-card h3 {
+  color: #ddd;
+  font-size: 15px;
+  margin: 18px 0 7px;
+}
+
+.discord-dept .discord-card p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.discord-dept .discord-number {
+  color: #777;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.discord-dept .discord-list {
+  color: #bbb;
+  padding-left: 20px;
+  line-height: 1.9;
+}
+
+.discord-dept .discord-code {
+  display: block;
+  padding: 13px 15px;
+  background: #080808;
+  border: 1px solid #383838;
+  border-left: 3px solid #aaa;
+  border-radius: 5px;
+  color: #f4f4f4;
+  font-family: Consolas,monospace;
+  font-size: 12px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.discord-dept .discord-note {
+  background: #202020;
+  border-left: 3px solid #999;
+  padding: 14px;
+  border-radius: 5px;
+  color: #bbb;
+  line-height: 1.7;
+  margin-top: 14px;
+}
+
+.discord-dept .discord-stage {
+  border: 1px solid #303030;
+  background: #141414;
+  border-radius: 9px;
+  padding: 17px;
+  margin: 12px 0;
+}
+
+.discord-dept .discord-stage strong {
+  color: #fff;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.discord-dept .discord-footer {
+  background: #151515;
+  border: 1px solid #444;
+  border-radius: 12px;
+  text-align: center;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+.discord-dept .discord-footer h2 {
+  color: #fff;
+  font-size: 20px;
+}
+
+@media(max-width:480px) {
+  .discord-dept .discord-nav {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section class="page" id="discord-department">
+<div class="discord-dept">
+
+  <div class="discord-hero">
+    <div class="discord-eyebrow">MIRIRBLX MODERATION / DEPARTMENT 02</div>
+    <h1>Discord Moderation</h1>
+    <p>
+      Official moderation handbook for Discord staff.
+      This department is responsible for maintaining server
+      discipline, community safety and enforcement of Discord rules.
+    </p>
+  </div>
+
+  <div class="discord-nav">
+    <button class="active" data-discord-tab="commands">01 / Commands</button>
+    <button data-discord-tab="rules">02 / Rules</button>
+    <button data-discord-tab="procedures">03 / Procedures</button>
+    <button data-discord-tab="punishment">04 / Warning & Punishment</button>
+    <button data-discord-tab="security">05 / Security & Reports</button>
+  </div>
+
+  <!-- 01 COMMANDS -->
+
+  <div class="discord-content active" id="discord-commands">
+
+    <div class="discord-card">
+      <div class="discord-number">01 / COMMAND AUTHORITY</div>
+      <h2>Dyno Moderation Commands</h2>
+      <p>
+        Discord Moderators use Dyno to perform authorised
+        moderation actions. Commands must only be used for
+        legitimate administrative purposes.
+      </p>
+      <ul class="discord-list">
+        <li>Verify the target member.</li>
+        <li>Check the available evidence.</li>
+        <li>Provide a valid moderation reason.</li>
+        <li>Follow the official punishment procedure.</li>
+        <li>Record significant moderation actions.</li>
+      </ul>
+      <div class="discord-note">
+        The examples below use the ? prefix. Actual command
+        availability and syntax depend on the server's Dyno configuration.
+      </div>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">02 / WARNING MANAGEMENT</div>
+      <h2>Warning Commands</h2>
+      <span class="discord-code">?warn @User [reason]</span>
+      <p>Issues a formal warning to a member.</p>
+      <span class="discord-code">?warnings @User</span>
+      <p>Checks available warning records, if enabled.</p>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">03 / MEMBER REMOVAL</div>
+      <h2>Kick Command</h2>
+      <span class="discord-code">?kick @User [reason]</span>
+      <p>
+        Removes a member from the Discord server when
+        justified by a confirmed violation.
+      </p>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">04 / BAN MANAGEMENT</div>
+      <h2>Ban & Unban Commands</h2>
+      <span class="discord-code">?ban @User [reason]</span>
+      <p>Applies a server ban following an authorised decision.</p>
+      <span class="discord-code">?unban UserID [reason]</span>
+      <p>Removes an existing server ban when approved.</p>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">05 / TIMEOUT MANAGEMENT</div>
+      <h2>Timeout Commands</h2>
+      <span class="discord-code">?mute @User [duration] [reason]</span>
+      <p>Applies a timeout or mute if supported by the server configuration.</p>
+      <span class="discord-code">?unmute @User</span>
+      <p>Removes an existing timeout or mute where appropriate.</p>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">06 / MESSAGE MANAGEMENT</div>
+      <h2>Message Moderation</h2>
+      <span class="discord-code">?purge [amount]</span>
+      <p>Deletes a specified number of recent messages, if enabled.</p>
+      <span class="discord-code">?slowmode [duration]</span>
+      <p>Sets channel slowmode if supported.</p>
+      <div class="discord-note">
+        Never delete messages to conceal evidence or interfere with an investigation.
+      </div>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">07 / COMMAND RESTRICTIONS</div>
+      <h2>Staff Command Restrictions</h2>
+      <ul class="discord-list">
+        <li>Do not misuse moderation commands.</li>
+        <li>Do not conduct unauthorised mass actions.</li>
+        <li>Do not use commands for personal retaliation.</li>
+        <li>Do not share staff permissions.</li>
+        <li>Do not interfere with another active case without a valid reason.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- 02 RULES -->
+
+  <div class="discord-content" id="discord-rules">
+
+    <div class="discord-card">
+      <div class="discord-number">01 / GENERAL RULES</div>
+      <h2>Discord Moderation Rules</h2>
+      <p>
+        All Discord Moderators must maintain professional conduct
+        and enforce server rules consistently.
+      </p>
+      <ul class="discord-list">
+        <li>Enforce rules fairly and consistently.</li>
+        <li>Do not favour friends or specific members.</li>
+        <li>Do not abuse staff permissions.</li>
+        <li>Do not engage in unnecessary arguments.</li>
+        <li>Respect member privacy.</li>
+        <li>Follow the Chain of Command.</li>
+        <li>Maintain professional communication.</li>
+      </ul>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">02 / MEMBER CONDUCT</div>
+      <h2>Community Enforcement</h2>
+      <p>Moderators are responsible for addressing violations including:</p>
+      <ul class="discord-list">
+        <li>Harassment and targeted abuse.</li>
+        <li>Spam and disruptive behaviour.</li>
+        <li>Threats and intimidation.</li>
+        <li>Discriminatory or hateful conduct.</li>
+        <li>Unauthorised advertising.</li>
+        <li>Impersonation and misleading identities.</li>
+        <li>Sharing private information without permission.</li>
+        <li>Malicious links and suspicious files.</li>
+      </ul>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">03 / PROFESSIONAL CONDUCT</div>
+      <h2>Staff Behaviour</h2>
+      <ul class="discord-list">
+        <li>Staff must not publicly humiliate members.</li>
+        <li>Staff must not threaten members with their authority.</li>
+        <li>Staff must not fabricate evidence or accusations.</li>
+        <li>Staff must not disclose confidential staff discussions.</li>
+        <li>Staff must remain neutral during disputes.</li>
+        <li>Staff must cooperate with authorised investigations.</li>
+      </ul>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">04 / AUTHORITY</div>
+      <h2>Limits of Authority</h2>
+      <p>
+        A Discord Moderator may only perform actions permitted
+        by their assigned role and department authority.
+      </p>
+      <div class="discord-note">
+        Serious cases, staff misconduct and decisions beyond
+        a moderator's authority must be escalated to higher-ranking staff.
+      </div>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">05 / DEPARTMENTAL SCOPE</div>
+      <h2>Discord Matters Only</h2>
+      <p>
+        Discord Moderation handles incidents occurring within
+        the Discord community and matters involving Discord
+        moderation actions.
+      </p>
+      <p>
+        In-game reports, game bans and game moderation appeals
+        must be handled by the Game Moderation Department.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- 03 PROCEDURES -->
+
+  <div class="discord-content" id="discord-procedures">
+
+    <div class="discord-card">
+      <div class="discord-number">01 / CASE HANDLING</div>
+      <h2>Discord Moderation Procedures</h2>
+      <p>
+        Every moderation case must be handled through a fair,
+        consistent and documented process.
+      </p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>STEP 01 — Identify the Violation</strong>
+      <p>Identify the member, message or activity involved. Confirm which Discord rule may have been violated.</p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>STEP 02 — Review Evidence</strong>
+      <p>Review relevant messages, screenshots, message links and available records. Do not make decisions based on assumptions.</p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>STEP 03 — Assess the Situation</strong>
+      <p>Consider the seriousness, context, previous records and whether the incident is ongoing.</p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>STEP 04 — Determine the Action</strong>
+      <p>Select an appropriate response according to the official warning and punishment policy.</p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>STEP 05 — Apply the Action</strong>
+      <p>Use the authorised Dyno command or follow the required approval process.</p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>STEP 06 — Record the Case</strong>
+      <p>Document the member, action, reason, responsible moderator and supporting evidence.</p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>STEP 07 — Close or Escalate</strong>
+      <p>Close the case when completed. Escalate unresolved or serious matters to higher-ranking staff.</p>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">02 / COMPLAINT HANDLING</div>
+      <h2>Discord Moderation Complaints</h2>
+      <ul class="discord-list">
+        <li>Complaints must relate to Discord moderation or Discord staff conduct.</li>
+        <li>Review the complaint and available evidence.</li>
+        <li>Allow relevant parties to provide explanations.</li>
+        <li>Do not allow the moderator involved to control the review of their own complaint.</li>
+        <li>Escalate staff-related complaints where necessary.</li>
+        <li>Record the final outcome.</li>
+      </ul>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">03 / APPEAL HANDLING</div>
+      <h2>Discord Punishment Appeals</h2>
+      <ul class="discord-list">
+        <li>Verify the member's identity and punishment record.</li>
+        <li>Review the original moderation evidence.</li>
+        <li>Assess whether the original action followed policy.</li>
+        <li>Do not promise an appeal will be accepted.</li>
+        <li>Submit uncertain or serious cases for higher review.</li>
+        <li>Record the final appeal decision and reason.</li>
+      </ul>
+      <div class="discord-note">
+        Discord appeals cover Discord punishments only. Game bans and
+        in-game punishments must be appealed through Game Moderation.
+      </div>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">04 / TICKET POLICY</div>
+      <h2>Official Ticket Requirements</h2>
+      <ul class="discord-list">
+        <li>One ticket is for one person.</li>
+        <li>One ticket must cover one case or issue.</li>
+        <li>Do not combine reports from multiple members.</li>
+        <li>Separate unrelated cases into separate tickets.</li>
+        <li>Keep ticket discussions professional and confidential.</li>
+        <li>Close tickets only after the required review is completed.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- 04 WARNING AND PUNISHMENT -->
+
+  <div class="discord-content" id="discord-punishment">
+
+    <div class="discord-card">
+      <div class="discord-number">01 / WARNING SYSTEM</div>
+      <h2>Official Discord Warning System</h2>
+      <p>
+        Discord Moderation follows a maximum of two Dyno warnings
+        before the final warning stage.
+      </p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>FIRST WARNING — DYNO</strong>
+      <p>Issue the first warning through Dyno for a confirmed rule violation.</p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>SECOND WARNING — DYNO</strong>
+      <p>Issue the second warning through Dyno when another confirmed violation occurs.</p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>FINAL WARNING — BOARD OF MODERATION</strong>
+      <p>
+        The Board of Moderation issues an official warning letter.
+        The member receives a one-week timeout.
+      </p>
+    </div>
+
+    <div class="discord-stage">
+      <strong>FURTHER VIOLATION — PERMANENT BAN</strong>
+      <p>
+        A confirmed violation after the final warning may result
+        in a permanent ban, subject to the required review and authority.
+      </p>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">02 / PUNISHMENT GUIDELINES</div>
+      <h2>Enforcement Standards</h2>
+      <ul class="discord-list">
+        <li>Warnings must be based on clear violations.</li>
+        <li>Repeated violations must be assessed using available records.</li>
+        <li>Serious incidents may require immediate escalation.</li>
+        <li>Do not issue punishments without a valid reason.</li>
+        <li>Do not create an unofficial third Dyno warning stage.</li>
+        <li>Permanent bans must follow the required authority process.</li>
+      </ul>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">03 / STAFF DECISIONS</div>
+      <h2>Review & Accountability</h2>
+      <p>
+        Higher-ranking staff may review moderation decisions,
+        request evidence and determine whether an action followed
+        departmental policy.
+      </p>
+      <div class="discord-note">
+        A moderator must not change, remove or reverse another
+        moderator's punishment without a valid reason or appropriate authority.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 05 SECURITY AND REPORTS -->
+
+  <div class="discord-content" id="discord-security">
+
+    <div class="discord-card">
+      <div class="discord-number">01 / SERVER SECURITY</div>
+      <h2>Security Responsibilities</h2>
+      <p>
+        Discord Moderators must help protect the server from
+        disruptive activity, suspicious accounts and coordinated abuse.
+      </p>
+      <ul class="discord-list">
+        <li>Monitor suspicious activity.</li>
+        <li>Report suspected raids immediately.</li>
+        <li>Report suspicious permission or role changes.</li>
+        <li>Protect staff-only channels and information.</li>
+        <li>Do not share confidential server information.</li>
+        <li>Escalate suspected account compromise.</li>
+      </ul>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">02 / RAID PREVENTION</div>
+      <h2>Raid Response</h2>
+      <ul class="discord-list">
+        <li>Notify the appropriate senior staff immediately.</li>
+        <li>Preserve relevant evidence and records.</li>
+        <li>Follow authorised server security instructions.</li>
+        <li>Do not perform unauthorised mass moderation actions.</li>
+        <li>Report suspicious accounts and coordinated activity.</li>
+        <li>Document the incident after it has been contained.</li>
+      </ul>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">03 / NUKE PREVENTION</div>
+      <h2>Server Integrity</h2>
+      <ul class="discord-list">
+        <li>Report suspicious administrative behaviour.</li>
+        <li>Do not share privileged accounts or credentials.</li>
+        <li>Report unauthorised channel or role changes.</li>
+        <li>Escalate suspected destructive actions.</li>
+        <li>Preserve available evidence for investigation.</li>
+        <li>Follow the response instructions from authorised management.</li>
+      </ul>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">04 / REPORT MANAGEMENT</div>
+      <h2>Member Reports</h2>
+      <p>When receiving a report, moderators must:</p>
+      <ul class="discord-list">
+        <li>Identify the reported member.</li>
+        <li>Understand the reported incident.</li>
+        <li>Request relevant evidence where necessary.</li>
+        <li>Review the available information fairly.</li>
+        <li>Escalate serious or uncertain reports.</li>
+        <li>Document the outcome.</li>
+      </ul>
+      <div class="discord-note">
+        False, misleading or deliberately fabricated reports may
+        be reviewed under the server rules.
+      </div>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-number">05 / CONFIDENTIALITY</div>
+      <h2>Evidence & Information Protection</h2>
+      <ul class="discord-list">
+        <li>Keep reports within authorised staff channels.</li>
+        <li>Do not distribute private evidence unnecessarily.</li>
+        <li>Do not expose private member information.</li>
+        <li>Do not alter evidence to influence an investigation.</li>
+        <li>Maintain accurate moderation records.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="discord-footer">
+    <div class="discord-eyebrow">MIRIRBLX MODERATION</div>
+    <h2>Integrity. Responsibility. Accountability.</h2>
+    <p>
+      Every Discord Moderator is responsible for protecting
+      the community and upholding the standards of the department.
+    </p>
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  const root = document.querySelector('.discord-dept');
+  if (!root) return;
+
+  const buttons = root.querySelectorAll('[data-discord-tab]');
+  const panels = root.querySelectorAll('.discord-content');
+
+  buttons.forEach(function(button) {
+    button.addEventListener('click', function() {
+      const target = button.getAttribute('data-discord-tab');
+
+     
+buttons.forEach(function(item) {
+  item.classList.remove('active');
+});
+
+panels.forEach(function(panel) {
+  panel.classList.remove('active');
+});
+
+button.classList.add('active');
+
+const selected = root.querySelector('#discord-' + target);
+if (selected) selected.classList.add('active');
+});
+});
+})();
+</script>
+</section>
+
+<script>
+(function () {
+  const toggle = document.getElementById('toggle');
+  const menu = document.getElementById('menu');
+  const overlay = document.getElementById('overlay');
+
+  function closeMenu() {
+    menu.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  toggle.addEventListener('click', function () {
+    const opening = !menu.classList.contains('open');
+    menu.classList.toggle('open', opening);
+    overlay.classList.toggle('open', opening);
+    toggle.setAttribute('aria-expanded', String(opening));
+  });
+
+  overlay.addEventListener('click', closeMenu);
+
+  menu.querySelectorAll('.item').forEach(function (item) {
+    item.addEventListener('click', function () {
+      const pageId = item.getAttribute('data-page');
+      document.querySelectorAll('main .page').forEach(function (page) {
+        page.classList.remove('active');
+      });
+
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) targetPage.classList.add('active');
+
+      menu.querySelectorAll('.item').forEach(function (entry) {
+        entry.classList.remove('active');
+      });
+      item.classList.add('active');
+
+      const tab = item.getAttribute('data-discord-tab');
+      if (tab) {
+        const root = document.querySelector('.discord-dept');
+        if (root) {
+          root.querySelectorAll('[data-discord-tab]').forEach(function (button) {
+            button.classList.toggle('active', button.getAttribute('data-discord-tab') === tab);
+          });
+          root.querySelectorAll('.discord-content').forEach(function (panel) {
+            panel.classList.toggle('active', panel.id === 'discord-' + tab);
+          });
+        }
+      }
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
